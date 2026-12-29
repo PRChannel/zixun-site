@@ -20,6 +20,9 @@ pnpm-debug.log*
 .env.production
 .env.local
 
+# WorkBuddy 项目数据
+.workbuddy/
+
 # 系统
 .DS_Store
 Thumbs.db
