@@ -1,0 +1,68 @@
+---
+import CoverArt from './CoverArt.astro';
+import { getCategory, getAuthor } from '../site.config';
+import { articleUrl, readingMinutes } from '../lib/articles';
+import { formatDate } from '../lib/format';
+import type { Article } from '../lib/articles';
+
+interface Props {
+  article: Article;
+  /** 是否显示摘要 */
+  showDesc?: boolean;
+  /** 标题级别，首页用 h2/h3，文章页相关文章用 h3 */
+  headingLevel?: 2 | 3;
+  /** 优先加载（首屏图片） */
+  eager?: boolean;
+}
+
+const {
+  article,
+  showDesc = true,
+  headingLevel = 3,
+  eager = false,
+} = Astro.props;
+const { data } = article;
+const cat = getCategory(data.category);
+const author = getAuthor(data.author);
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class="card" style={`--hue:${cat.hue}`}>
+  <div class="card__media">
+    {
+      data.cover ? (
+        <img
+          src={data.cover}
+          alt={data.coverAlt ?? data.title}
+          width="1200"
+          height="750"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      ) : (
+        <CoverArt slug={data.slug} category={data.category} label={cat.short} />
+      )
+    }
+  </div>
+
+  <div class="card__body">
+    <div>
+      <a class="chip" href={`/category/${cat.slug}/`} style={`--hue:${cat.hue}`}>
+        {cat.name}
+      </a>
+    </div>
+
+    <Heading class="card__title">
+      <a href={articleUrl(article)}>{data.title}</a>
+    </Heading>
+
+    {showDesc && <p class="card__desc">{data.description}</p>}
+
+    <div class="card__meta">
+      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+      <span class="meta-dot">{author.name}</span>
+      <span class="meta-dot">{readingMinutes(article)} 分钟读完</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,24 @@
+---
+/**
+ * GEO 关键要点块。
+ * 每条要点都是自洽的事实陈述，生成式引擎可以直接摘录引用。
+ */
+interface Props {
+  points: string[];
+  title?: string;
+}
+
+const { points, title = '核心要点' } = Astro.props;
+---
+
+<section class="keypoints" aria-labelledby="kp-title">
+  <h2 class="keypoints__title" id="kp-title">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+    </svg>
+    {title}
+  </h2>
+  <ol class="keypoints__list">
+    {points.map((p) => <li>{p}</li>)}
+  </ol>
+</section>

@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { CATEGORIES, SITE } from '../../site.config';
+import { getArticles } from '../../lib/articles';
+import { listGraph } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      articles: all.filter((a) => a.data.category === category.slug),
+    },
+  }));
+}
+
+const { category, articles } = Astro.props;
+
+const title = `${category.name}资讯`;
+const description = `${category.name}频道：${category.description}`;
+const path = `/category/${category.slug}/`;
+
+const schema = listGraph({
+  name: title,
+  description,
+  path,
+  articles,
+  breadcrumbs: [
+    { name: '首页', path: '/' },
+    { name: category.name, path },
+  ],
+});
+---
+
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <div class="page-head" style={`--hue:${category.hue}`}>
+    <div class="container">
+      <nav aria-label="面包屑">
+        <ol class="breadcrumbs">
+          <li><a href="/">首页</a></li>
+          <li aria-current="page">{category.name}</li>
+        </ol>
+      </nav>
+      <h1 class="page-head__title">{category.name}</h1>
+      <p class="page-head__desc">{category.description}</p>
+      <p class="page-head__count">
+        共 {articles.length} 篇 · {SITE.name} {category.short}频道
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      {
+        articles.length > 0 ? (
+          <div class="grid" style={`--hue:${category.hue}`}>
+            {articles.map((a) => (
+              <ArticleCard article={a} headingLevel={2} />
+            ))}
+          </div>
+        ) : (
+          <p style="color:var(--ink-3)">该栏目暂无文章。</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

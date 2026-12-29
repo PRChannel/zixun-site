@@ -1,0 +1,25 @@
+---
+import type { Author } from '../site.config';
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+const initial = author.name.slice(0, 1);
+---
+
+<section class="panel" aria-labelledby="author-title">
+  <p class="panel__title" id="author-title">作者</p>
+  <div class="author">
+    <div class="author__avatar" aria-hidden="true">{initial}</div>
+    <div>
+      <p class="author__name">{author.name}</p>
+      <p class="author__role">{author.title}</p>
+    </div>
+  </div>
+  <p class="author__bio">{author.bio}</p>
+  <div class="author__cred">
+    {author.credentials.map((c) => <span>{c}</span>)}
+  </div>
+</section>

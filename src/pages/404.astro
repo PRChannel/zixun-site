@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CATEGORIES } from '../site.config';
+---
+
+<BaseLayout
+  title="页面未找到"
+  description={`未找到该页面。返回 ${SITE.name} 首页或浏览栏目。`}
+  path="/404.html"
+  noindex={true}
+>
+  <div class="notfound container">
+    <p class="notfound__code">404</p>
+    <h1 style="font-size:var(--step-3);margin-top:1rem">页面未找到</h1>
+    <p style="margin-top:.75rem;color:var(--ink-2)">
+      你访问的地址不存在或已被移动。可以从下面的栏目继续浏览。
+    </p>
+    <p style="margin-top:2rem">
+      <a
+        href="/"
+        style="display:inline-block;padding:.7rem 1.5rem;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600"
+        >返回首页</a
+      >
+    </p>
+    <div
+      style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"
+    >
+      {
+        CATEGORIES.map((c) => (
+          <a class="chip" href={`/category/${c.slug}/`} style={`--hue:${c.hue}`}>
+            {c.name}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { getCategory, getAuthor } from '../site.config';
+import { articleUrl } from '../lib/articles';
+import { formatShort } from '../lib/format';
+import type { Article } from '../lib/articles';
+
+interface Props {
+  article: Article;
+  /** 显示栏目标签 */
+  showChip?: boolean;
+}
+
+const { article, showChip = true } = Astro.props;
+const { data } = article;
+const cat = getCategory(data.category);
+const author = getAuthor(data.author);
+---
+
+<article class="brief" style={`--hue:${cat.hue}`}>
+  {
+    showChip && (
+      <div style="margin-bottom:0.4rem">
+        <a class="chip" href={`/category/${cat.slug}/`}>
+          {cat.name}
+        </a>
+      </div>
+    )
+  }
+  <h3 class="brief__title">
+    <a href={articleUrl(article)}>{data.title}</a>
+  </h3>
+  <div class="brief__meta">
+    <time datetime={data.pubDate.toISOString()}>{formatShort(data.pubDate)}</time>
+    <span class="meta-dot">{author.name}</span>
+  </div>
+</article>

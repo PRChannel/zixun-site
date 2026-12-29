@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE } from '../../site.config';
+import { getTagMap, type Article } from '../../lib/articles';
+import { listGraph } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const map = await getTagMap();
+  return [...map.entries()].map(([tag, articles]) => ({
+    params: { tag },
+    props: { tag, articles },
+  }));
+}
+
+interface Props {
+  tag: string;
+  articles: Article[];
+}
+
+const { tag, articles } = Astro.props;
+const path = `/tag/${encodeURIComponent(tag)}/`;
+const title = `${tag} 相关资讯`;
+const description = `${SITE.name}「${tag}」标签下的全部文章，共 ${articles.length} 篇。`;
+
+const schema = listGraph({
+  name: title,
+  description,
+  path,
+  articles,
+  breadcrumbs: [
+    { name: '首页', path: '/' },
+    { name: `#${tag}`, path },
+  ],
+});
+---
+
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <div class="page-head" style="--hue:214">
+    <div class="container">
+      <nav aria-label="面包屑">
+        <ol class="breadcrumbs">
+          <li><a href="/">首页</a></li>
+          <li aria-current="page">#{tag}</li>
+        </ol>
+      </nav>
+      <h1 class="page-head__title">#{tag}</h1>
+      <p class="page-head__count">共 {articles.length} 篇</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {articles.map((a) => <ArticleCard article={a} headingLevel={2} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

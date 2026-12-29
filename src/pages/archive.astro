@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, getCategory } from '../site.config';
+import { getArticles, articleUrl } from '../lib/articles';
+import { listGraph } from '../lib/seo';
+import { formatDate, yearOf } from '../lib/format';
+
+const all = await getArticles();
+
+// 按年分组
+const byYear = new Map<string, typeof all>();
+for (const a of all) {
+  const y = yearOf(a.data.pubDate);
+  const list = byYear.get(y) ?? [];
+  list.push(a);
+  byYear.set(y, list);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+
+const title = '文章归档';
+const description = `${SITE.name}全部文章按年份归档，共 ${all.length} 篇。`;
+const path = '/archive/';
+
+const schema = listGraph({
+  name: title,
+  description,
+  path,
+  articles: all,
+  breadcrumbs: [
+    { name: '首页', path: '/' },
+    { name: title, path },
+  ],
+});
+---
+
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <div class="page-head" style="--hue:214">
+    <div class="container">
+      <nav aria-label="面包屑">
+        <ol class="breadcrumbs">
+          <li><a href="/">首页</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1 class="page-head__title">{title}</h1>
+      <p class="page-head__desc">
+        按发布时间倒序排列，共 {all.length} 篇。
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      {
+        years.map(([year, list]) => (
+          <div style="margin-bottom:2.5rem">
+            <h2
+              style="font-size:var(--step-2);padding-bottom:.5rem;border-bottom:2px solid var(--ink);margin-bottom:.5rem"
+            >
+              {year} 年
+              <span style="font-size:.85rem;color:var(--ink-3);font-family:var(--font-sans);font-weight:400;margin-left:.5rem">
+                {list.length} 篇
+              </span>
+            </h2>
+            <ul style="list-style:none">
+              {list.map((a) => {
+                const cat = getCategory(a.data.category);
+                return (
+                  <li
+                    style="display:flex;gap:1rem;align-items:baseline;padding-block:.75rem;border-bottom:1px solid var(--line)"
+                  >
+                    <time
+                      datetime={a.data.pubDate.toISOString()}
+                      style="flex:none;width:7.5rem;font-size:.82rem;color:var(--ink-3);font-variant-numeric:tabular-nums"
+                    >
+                      {formatDate(a.data.pubDate)}
+                    </time>
+                    <a
+                      href={articleUrl(a)}
+                      style="text-decoration:none;font-weight:600;line-height:1.6"
+                    >
+                      {a.data.title}
+                    </a>
+                    <a
+                      class="chip"
+                      href={`/category/${cat.slug}/`}
+                      style={`--hue:${cat.hue};margin-left:auto;flex:none`}
+                    >
+                      {cat.short}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

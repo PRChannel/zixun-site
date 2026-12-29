@@ -1,0 +1,164 @@
+---
+/**
+ * 自动生成的版式封面。
+ * 没有上传图片的文章用它：按栏目色 + slug 哈希生成确定性的几何图形，
+ * 保证列表页视觉统一，且不引入任何图片请求。
+ */
+import { getCategory } from '../site.config';
+
+interface Props {
+  slug: string;
+  category: string;
+  /** 覆盖显示的短标签 */
+  label?: string;
+  class?: string;
+}
+
+const { slug, category, label, class: className = '' } = Astro.props;
+const cat = getCategory(category);
+
+// 简单哈希，保证同一 slug 每次生成同一张图
+function hash(str: string, seed = 0): number {
+  let h = 2166136261 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+const h1 = hash(slug, 1);
+const h2 = hash(slug, 2);
+const h3 = hash(slug, 3);
+const h4 = hash(slug, 4);
+
+const hue = cat.hue;
+const hue2 = (hue + 24 + (h1 % 30)) % 360;
+
+// 圆形装饰位置
+const cx1 = 12 + (h1 % 70);
+const cy1 = 10 + (h2 % 60);
+const r1 = 26 + (h3 % 26);
+const cx2 = 55 + (h2 % 45);
+const cy2 = 45 + (h4 % 55);
+const r2 = 16 + (h1 % 22);
+const rot = h3 % 60;
+const barY = 55 + (h4 % 30);
+
+const pattern = h2 % 3;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 120 75"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label={`${cat.name}栏目封面`}
+>
+  <defs>
+    <linearGradient id={`g-${slug}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color={`hsl(${hue} 58% 34%)`} />
+      <stop offset="100%" stop-color={`hsl(${hue2} 64% 22%)`} />
+    </linearGradient>
+    <radialGradient id={`r-${slug}`} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color={`hsl(${hue2} 85% 72%)`} stop-opacity="0.5" />
+      <stop offset="100%" stop-color={`hsl(${hue2} 85% 72%)`} stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="120" height="75" fill={`url(#g-${slug})`} />
+
+  {/* 细网格，增加质感 */}
+  <g stroke="#fff" stroke-opacity="0.06" stroke-width="0.4">
+    {
+      Array.from({ length: 13 }, (_, i) => (
+        <line x1={i * 10} y1="0" x2={i * 10} y2="75" />
+      ))
+    }
+    {
+      Array.from({ length: 8 }, (_, i) => (
+        <line x1="0" y1={i * 10} x2="120" y2={i * 10} />
+      ))
+    }
+  </g>
+
+  {/* 主光晕 */}
+  <circle cx={cx1} cy={cy1} r={r1} fill={`url(#r-${slug})`} />
+  <circle
+    cx={cx1}
+    cy={cy1}
+    r={r1 * 0.55}
+    fill="none"
+    stroke="#fff"
+    stroke-opacity="0.16"
+    stroke-width="0.6"
+  />
+
+  {/* 变体图形 */}
+  {
+    pattern === 0 && (
+      <g stroke="#fff" stroke-opacity="0.2" stroke-width="0.8" fill="none">
+        <circle cx={cx2} cy={cy2} r={r2} />
+        <circle cx={cx2} cy={cy2} r={r2 * 0.6} />
+        <circle cx={cx2} cy={cy2} r={r2 * 0.25} />
+      </g>
+    )
+  }
+  {
+    pattern === 1 && (
+      <g
+        stroke="#fff"
+        stroke-opacity="0.18"
+        stroke-width="0.8"
+        stroke-linecap="round"
+        fill="none"
+      >
+        <path d={`M ${cx2 - r2} ${barY} Q ${cx2} ${barY - r2} ${cx2 + r2} ${barY}`} />
+        <path
+          d={`M ${cx2 - r2} ${barY + 6} Q ${cx2} ${barY + 6 - r2} ${cx2 + r2} ${barY + 6}`}
+        />
+        <path
+          d={`M ${cx2 - r2} ${barY + 12} Q ${cx2} ${barY + 12 - r2} ${cx2 + r2} ${barY + 12}`}
+        />
+      </g>
+    )
+  }
+  {
+    pattern === 2 && (
+      <g
+        transform={`rotate(${rot} ${cx2} ${cy2})`}
+        stroke="#fff"
+        stroke-opacity="0.16"
+        stroke-width="0.8"
+        fill="none"
+      >
+        <rect x={cx2 - r2} y={cy2 - r2 * 0.7} width={r2 * 2} height={r2 * 1.4} rx="2" />
+        <rect
+          x={cx2 - r2 * 0.6}
+          y={cy2 - r2 * 0.42}
+          width={r2 * 1.2}
+          height={r2 * 0.84}
+          rx="1.2"
+        />
+      </g>
+    )
+  }
+
+  {/* 栏目短标签 */}
+  {
+    label && (
+      <text
+        x="7"
+        y="68"
+        font-family="Songti SC, STSong, serif"
+        font-size="7"
+        font-weight="700"
+        fill="#fff"
+        fill-opacity="0.9"
+        letter-spacing="0.5"
+      >
+        {label}
+      </text>
+    )
+  }
+</svg>

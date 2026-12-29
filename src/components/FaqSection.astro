@@ -1,0 +1,25 @@
+---
+/**
+ * 可见 FAQ。
+ * 用 <details> 保证无 JS 也能展开；内容默认在 HTML 里，AI 与搜索引擎可直接抓取。
+ */
+interface Props {
+  items: { q: string; a: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="faq-title">
+  <h2 class="faq__title" id="faq-title">常见问题</h2>
+  {
+    items.map((item, i) => (
+      <details class="faq__item" open={i === 0}>
+        <summary class="faq__q">{item.q}</summary>
+        <div class="faq__a">
+          <p>{item.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</section>

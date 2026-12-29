@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import BriefItem from '../components/BriefItem.astro';
+import CoverArt from '../components/CoverArt.astro';
+import { SITE, CATEGORIES, getCategory, getAuthor } from '../site.config';
+import {
+  getArticles,
+  getArticlesByCategory,
+  articleUrl,
+  readingMinutes,
+} from '../lib/articles';
+import { siteGraph } from '../lib/seo';
+import { formatDate } from '../lib/format';
+
+const all = await getArticles();
+const featured = all.find((a) => a.data.featured) ?? all[0];
+const rest = all.filter((a) => a.data.slug !== featured?.data.slug);
+// 右侧速览取 5 条，其余进入下方网格
+const briefs = rest.slice(0, 5);
+const latest = rest.slice(5, 11);
+
+const byCategory = await getArticlesByCategory();
+const catBlocks = byCategory.filter((b) => b.articles.length > 0);
+
+const title = `${SITE.name} — ${SITE.tagline}`;
+const description = SITE.description;
+---
+
+<BaseLayout title={title} description={description} path="/" schema={siteGraph()}>
+  {
+    featured && (
+      <section
+        class="hero"
+        style={`--hue:${getCategory(featured.data.category).hue}`}
+      >
+        <div class="container hero__grid">
+          <article class="hero__main">
+            <div class="hero__media">
+              {featured.data.cover ? (
+                <img
+                  src={featured.data.cover}
+                  alt={featured.data.coverAlt ?? featured.data.title}
+                  width="1200"
+                  height="675"
+                  loading="eager"
+                  decoding="sync"
+                  fetchpriority="high"
+                />
+              ) : (
+                <CoverArt
+                  slug={featured.data.slug}
+                  category={featured.data.category}
+                />
+              )}
+            </div>
+            <div class="hero__body">
+              <div>
+                <a
+                  class="chip chip--solid"
+                  href={`/category/${featured.data.category}/`}
+                >
+                  头条 · {getCategory(featured.data.category).name}
+                </a>
+              </div>
+              <h1 class="hero__title">
+                <a href={articleUrl(featured)}>{featured.data.title}</a>
+              </h1>
+              <p class="hero__desc">{featured.data.description}</p>
+              <div class="card__meta">
+                <time datetime={featured.data.pubDate.toISOString()}>
+                  {formatDate(featured.data.pubDate)}
+                </time>
+                <span class="meta-dot">{getAuthor(featured.data.author).name}</span>
+                <span class="meta-dot">{readingMinutes(featured)} 分钟读完</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="hero__side">
+            <p class="hero__side-head">最新速览</p>
+            {briefs.length > 0 ? (
+              briefs.map((a) => <BriefItem article={a} />)
+            ) : (
+              <p style="padding-block:1rem;color:var(--ink-3);font-size:.88rem">
+                更多内容持续更新中。
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    latest.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">最新发布</h2>
+            <a class="section__more" href="/archive/">
+              全部文章 →
+            </a>
+          </div>
+          <div class="grid">
+            {latest.map((a) => (
+              <ArticleCard article={a} headingLevel={3} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    catBlocks.map(({ category, articles }) => {
+      const [lead, ...others] = articles;
+      return (
+        <section class="section" style={`--hue:${category.hue}`}>
+          <div class="container">
+            <div class="section__head">
+              <h2 class="section__title">
+                <a
+                  href={`/category/${category.slug}/`}
+                  style="text-decoration:none"
+                >
+                  {category.name}
+                </a>
+              </h2>
+              <a class="section__more" href={`/category/${category.slug}/`}>
+                更多{category.short}资讯 →
+              </a>
+            </div>
+            {others.length > 0 ? (
+              <div class="cat-block">
+                {lead && <ArticleCard article={lead} headingLevel={3} />}
+                <div class="cat-block__side">
+                  <p class="cat-block__desc">{category.description}</p>
+                  <div class="cat-block__list">
+                    {others.slice(0, 4).map((a) => (
+                      <BriefItem article={a} showChip={false} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              // 栏目只有一篇文章时不留空列表，直接用卡片
+              <div class="grid">
+                {articles.map((a) => (
+                  <ArticleCard article={a} headingLevel={3} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">栏目索引</h2>
+      </div>
+      <div class="grid">
+        {
+          CATEGORIES.map((c) => (
+            <a
+              href={`/category/${c.slug}/`}
+              class="panel"
+              style={`--hue:${c.hue};text-decoration:none;display:block`}
+            >
+              <span class="chip">{c.name}</span>
+              <p
+                style="margin-top:.75rem;font-size:.88rem;color:var(--ink-2);line-height:1.7"
+              >
+                {c.description}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
