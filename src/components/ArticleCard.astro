@@ -1,5 +1,9 @@
 ---
-import CoverArt from './CoverArt.astro';
+/**
+ * 条目。
+ * 不再是卡片：没有背景、边框、圆角和阴影，靠字号与栏线区分。
+ * 列表页默认不带封面——真实媒体只有头条配图，其余靠文字密度。
+ */
 import { getCategory, getAuthor } from '../site.config';
 import { articleUrl, readingMinutes } from '../lib/articles';
 import { formatDate } from '../lib/format';
@@ -9,17 +13,17 @@ interface Props {
   article: Article;
   /** 是否显示摘要 */
   showDesc?: boolean;
-  /** 标题级别，首页用 h2/h3，文章页相关文章用 h3 */
+  /** 标题级别 */
   headingLevel?: 2 | 3;
-  /** 优先加载（首屏图片） */
-  eager?: boolean;
+  /** 显示栏目标签 */
+  showKicker?: boolean;
 }
 
 const {
   article,
   showDesc = true,
   headingLevel = 3,
-  eager = false,
+  showKicker = true,
 } = Astro.props;
 const { data } = article;
 const cat = getCategory(data.category);
@@ -27,42 +31,24 @@ const author = getAuthor(data.author);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
-<article class="card" style={`--hue:${cat.hue}`}>
-  <div class="card__media">
-    {
-      data.cover ? (
-        <img
-          src={data.cover}
-          alt={data.coverAlt ?? data.title}
-          width="1200"
-          height="750"
-          loading={eager ? 'eager' : 'lazy'}
-          decoding={eager ? 'sync' : 'async'}
-          fetchpriority={eager ? 'high' : undefined}
-        />
-      ) : (
-        <CoverArt slug={data.slug} category={data.category} label={cat.short} />
-      )
-    }
-  </div>
-
-  <div class="card__body">
-    <div>
-      <a class="chip" href={`/category/${cat.slug}/`} style={`--hue:${cat.hue}`}>
+<article class="entry" style={`--hue:${cat.hue}`}>
+  {
+    showKicker && (
+      <a class="kicker" href={`/category/${cat.slug}/`}>
         {cat.name}
       </a>
-    </div>
+    )
+  }
 
-    <Heading class="card__title">
-      <a href={articleUrl(article)}>{data.title}</a>
-    </Heading>
+  <Heading class="entry__title">
+    <a href={articleUrl(article)}>{data.title}</a>
+  </Heading>
 
-    {showDesc && <p class="card__desc">{data.description}</p>}
+  {showDesc && <p class="entry__desc">{data.description}</p>}
 
-    <div class="card__meta">
-      <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
-      <span class="meta-dot">{author.name}</span>
-      <span class="meta-dot">{readingMinutes(article)} 分钟读完</span>
-    </div>
+  <div class="meta">
+    <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+    <span class="meta-dot">{author.name}</span>
+    <span class="meta-dot">{readingMinutes(article)} 分钟读完</span>
   </div>
 </article>

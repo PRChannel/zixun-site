@@ -11,27 +11,21 @@ import { SITE, CATEGORIES } from '../site.config';
 >
   <div class="notfound container">
     <p class="notfound__code">404</p>
-    <h1 style="font-size:var(--step-3);margin-top:1rem">页面未找到</h1>
-    <p style="margin-top:.75rem;color:var(--ink-2)">
+    <h1 class="notfound__title">页面未找到</h1>
+    <p class="notfound__desc">
       你访问的地址不存在或已被移动。可以从下面的栏目继续浏览。
     </p>
-    <p style="margin-top:2rem">
-      <a
-        href="/"
-        style="display:inline-block;padding:.7rem 1.5rem;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600"
-        >返回首页</a
-      >
-    </p>
-    <div
-      style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"
-    >
+    <p class="notfound__back"><a href="/">返回首页 →</a></p>
+    <ul class="notfound__cats">
       {
         CATEGORIES.map((c) => (
-          <a class="chip" href={`/category/${c.slug}/`} style={`--hue:${c.hue}`}>
-            {c.name}
-          </a>
+          <li>
+            <a href={`/category/${c.slug}/`} style={`--hue:${c.hue}`}>
+              {c.name}
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </BaseLayout>

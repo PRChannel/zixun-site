@@ -67,10 +67,10 @@ const path = '/about/';
         <h2>编辑团队</h2>
       </section>
 
-      <div class="about__grid" style="margin-top:1.5rem">
+      <div class="grid grid--2" style="margin-top:1.5rem">
         {
           AUTHORS.map((a) => (
-            <div class="panel" style="--hue:356">
+            <div class="author-card" style="--hue:356">
               <div class="author">
                 <div class="author__avatar" aria-hidden="true">
                   {a.name.slice(0, 1)}

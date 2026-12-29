@@ -1,4 +1,8 @@
 ---
+/**
+ * 紧凑列表条目：栏目标签 + 标题 + 时间。
+ * 用于头版右侧速览列和栏目区块的次要条目。
+ */
 import { getCategory, getAuthor } from '../site.config';
 import { articleUrl } from '../lib/articles';
 import { formatShort } from '../lib/format';
@@ -7,10 +11,10 @@ import type { Article } from '../lib/articles';
 interface Props {
   article: Article;
   /** 显示栏目标签 */
-  showChip?: boolean;
+  showKicker?: boolean;
 }
 
-const { article, showChip = true } = Astro.props;
+const { article, showKicker = true } = Astro.props;
 const { data } = article;
 const cat = getCategory(data.category);
 const author = getAuthor(data.author);
@@ -18,12 +22,10 @@ const author = getAuthor(data.author);
 
 <article class="brief" style={`--hue:${cat.hue}`}>
   {
-    showChip && (
-      <div style="margin-bottom:0.4rem">
-        <a class="chip" href={`/category/${cat.slug}/`}>
-          {cat.name}
-        </a>
-      </div>
+    showKicker && (
+      <a class="kicker" href={`/category/${cat.slug}/`}>
+        {cat.name}
+      </a>
     )
   }
   <h3 class="brief__title">

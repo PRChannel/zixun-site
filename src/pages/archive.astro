@@ -43,50 +43,39 @@ const schema = listGraph({
         </ol>
       </nav>
       <h1 class="page-head__title">{title}</h1>
-      <p class="page-head__desc">
-        按发布时间倒序排列，共 {all.length} 篇。
-      </p>
+      <p class="page-head__desc">按发布时间倒序排列。</p>
+      <p class="page-head__count">共 {all.length} 篇报道</p>
     </div>
   </div>
 
   <section class="section">
-    <div class="container" style="max-width:860px">
+    <div class="container" style="max-width:900px">
       {
         years.map(([year, list]) => (
-          <div style="margin-bottom:2.5rem">
-            <h2
-              style="font-size:var(--step-2);padding-bottom:.5rem;border-bottom:2px solid var(--ink);margin-bottom:.5rem"
-            >
+          <div class="archive-year">
+            <h2 class="archive-year__title">
               {year} 年
-              <span style="font-size:.85rem;color:var(--ink-3);font-family:var(--font-sans);font-weight:400;margin-left:.5rem">
-                {list.length} 篇
-              </span>
+              <span class="archive-year__count">{list.length} 篇</span>
             </h2>
-            <ul style="list-style:none">
+            <ul class="archive-list">
               {list.map((a) => {
                 const cat = getCategory(a.data.category);
                 return (
-                  <li
-                    style="display:flex;gap:1rem;align-items:baseline;padding-block:.75rem;border-bottom:1px solid var(--line)"
-                  >
+                  <li class="archive-row" style={`--hue:${cat.hue}`}>
                     <time
+                      class="archive-row__date"
                       datetime={a.data.pubDate.toISOString()}
-                      style="flex:none;width:7.5rem;font-size:.82rem;color:var(--ink-3);font-variant-numeric:tabular-nums"
                     >
                       {formatDate(a.data.pubDate)}
                     </time>
-                    <a
-                      href={articleUrl(a)}
-                      style="text-decoration:none;font-weight:600;line-height:1.6"
-                    >
+                    <a class="archive-row__title" href={articleUrl(a)}>
                       {a.data.title}
                     </a>
                     <a
-                      class="chip"
+                      class="archive-row__cat"
                       href={`/category/${cat.slug}/`}
-                      style={`--hue:${cat.hue};margin-left:auto;flex:none`}
                     >
-                      {cat.short}
+                      {cat.name}
                     </a>
                   </li>
                 );

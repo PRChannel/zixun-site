@@ -4,6 +4,8 @@
  * 所有页面共用同一套 head 逻辑，保证 SEO 信号一致。
  */
 import { SITE, CATEGORIES, NAV_EXTRA } from '../site.config';
+import { getArticles } from '../lib/articles';
+import { formatMasthead } from '../lib/format';
 import '../styles/global.css';
 
 interface Props {
@@ -53,6 +55,11 @@ const schemas = schema
     ? schema
     : [schema]
   : [];
+
+// 报头元信息条：日期 + 站点规模。静态构建时取一次即可
+const allArticles = await getArticles();
+const today = formatMasthead(new Date());
+const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇报道`;
 ---
 
 <!doctype html>
@@ -148,52 +155,25 @@ const schemas = schema
     <a class="skip-link" href="#main">跳到正文</a>
 
     <header class="masthead">
-      <div class="container masthead__top">
-        <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
-          <svg
-            class="brand__mark"
-            viewBox="0 0 40 40"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect width="40" height="40" rx="9" fill="var(--accent)" />
-            <path
-              d="M11 13h18M11 20h12M11 27h15"
-              stroke="#fff"
-              stroke-width="2.6"
-              stroke-linecap="round"
-            />
-            <circle cx="30" cy="27" r="3" fill="#fff" />
-          </svg>
-          <span class="brand__text">
-            <span class="brand__name">{SITE.name}</span>
-            <span class="brand__tagline">{SITE.tagline}</span>
+      <div class="masthead__meta">
+        <div class="container masthead__meta-inner">
+          <span class="masthead__date">{today}</span>
+          <span class="masthead__scale">{scaleText}</span>
+          <span class="masthead__tools">
+            <a href="/rss.xml">RSS</a>
+            <button id="theme-toggle" type="button" aria-label="切换深浅色主题">
+              <span class="label-light">深色</span>
+              <span class="label-dark">浅色</span>
+            </button>
           </span>
-        </a>
-
-        <div class="masthead__actions">
-          <a class="icon-btn" href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
-              <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-          <button
-            class="icon-btn"
-            id="theme-toggle"
-            type="button"
-            aria-label="切换深浅色主题"
-            title="切换深浅色主题"
-          >
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
-            </svg>
-          </button>
         </div>
+      </div>
+
+      <div class="container masthead__brand">
+        <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
+          <span class="brand__name">{SITE.name}</span>
+          <span class="brand__tagline">{SITE.tagline}</span>
+        </a>
       </div>
 
       <nav class="nav" aria-label="栏目导航">
@@ -285,9 +265,7 @@ const schemas = schema
           </p>
           <p>{SITE.contact.address}</p>
         </div>
-        <p style="margin-top:1rem;font-size:0.78rem;color:var(--ink-3);line-height:1.7">
-          {SITE.reprint}
-        </p>
+        <p class="footer__reprint">{SITE.reprint}</p>
       </div>
     </footer>
 
@@ -312,13 +290,14 @@ const schemas = schema
 </html>
 
 <style>
-  .icon-moon {
+  /* 主题切换按钮：文字按钮，浅色态显示「深色」，深色态显示「浅色」 */
+  .label-dark {
     display: none;
   }
-  [data-theme='dark'] .icon-sun {
+  [data-theme='dark'] .label-light {
     display: none;
   }
-  [data-theme='dark'] .icon-moon {
-    display: block;
+  [data-theme='dark'] .label-dark {
+    display: inline;
   }
 </style>

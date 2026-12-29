@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CoverArt from '../../components/CoverArt.astro';
 import KeyPoints from '../../components/KeyPoints.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
@@ -79,9 +78,7 @@ const schema = articleGraph(article);
         <article>
           <header class="article-header">
             <div>
-              <a class="chip chip--solid" href={`/category/${cat.slug}/`}>
-                {cat.name}
-              </a>
+              <a class="kicker" href={`/category/${cat.slug}/`}>{cat.name}</a>
             </div>
 
             <h1 class="article-title">{data.title}</h1>
@@ -114,8 +111,8 @@ const schema = articleGraph(article);
           </header>
 
           {
-            data.cover ? (
-              <figure class="article-cover" style="aspect-ratio:auto">
+            data.cover && (
+              <figure class="article-cover">
                 <img
                   src={data.cover}
                   alt={data.coverAlt ?? data.title}
@@ -127,11 +124,6 @@ const schema = articleGraph(article);
                 />
                 {data.coverAlt && <figcaption>{data.coverAlt}</figcaption>}
               </figure>
-            ) : (
-              // 无上传封面时用自动生成的版式封面，比例放扁，避免抢占首屏
-              <div class="article-cover article-cover--auto" aria-hidden="true">
-                <CoverArt slug={data.slug} category={data.category} />
-              </div>
             )
           }
 

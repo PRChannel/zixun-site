@@ -14,9 +14,22 @@ const shortFmt = new Intl.DateTimeFormat('zh-CN', {
   timeZone: TZ,
 });
 
+const weekdayFmt = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'long',
+  timeZone: TZ,
+});
+
 /** 2026年12月29日 */
 export function formatDate(date: Date): string {
   return fullFmt.format(date);
+}
+
+/** 报头用：2026年12月29日星期二 */
+export function formatMasthead(date: Date): string {
+  return weekdayFmt.format(date);
 }
 
 /** 12/29 */
