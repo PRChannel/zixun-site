@@ -4,7 +4,7 @@ slug: primary-market-fundraising-structure-shift
 description: 一级市场出资人结构持续调整，国资背景占比上升，退出路径的可预期性成为机构投资决策的前置条件。
 category: finance
 tags: [一级市场, 私募股权, 融资, 并购]
-pubDate: 2026-12-24
+pubDate: 2026-12-24T14:02:00+08:00
 author: zhou-ming
 source: 公开备案信息与行业访谈
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 因为基金有明确的存续期。如果在立项时不考虑退出方式，等到基金临近到期时可能被迫折价出售，或者无法向出资人分配现金。
   - q: 并购退出占比提高说明什么？
     a: 说明产业方对优质资产的收购意愿增强，同时也反映独立 IPO 路径的通过节奏存在不确定性。并购退出的估值通常低于 IPO，但确定性更高、周期更短。
+cover: /images/news/finance-district.webp
 ---
 
 ## 出资人结构的变化

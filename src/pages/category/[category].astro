@@ -51,11 +51,11 @@ const schema = listGraph({
     </div>
   </div>
 
-  <section class="section">
+  <section>
     <div class="container">
       {
         articles.length > 0 ? (
-          <div class="grid" style={`--hue:${category.hue}`}>
+          <div class="grid grid--list" style={`--hue:${category.hue}`}>
             {articles.map((a) => (
               <ArticleCard article={a} headingLevel={2} />
             ))}

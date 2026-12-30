@@ -4,7 +4,7 @@ slug: innovative-drug-license-out-deals-evolving
 description: 中国创新药对外授权交易数量持续增长，但交易结构从单一首付款转向分期里程碑与销售分成，风险与收益的分配方式正在变化。
 category: health
 tags: [创新药, 医药出海, 授权交易, 生物科技]
-pubDate: 2026-12-25
+pubDate: 2026-12-25T13:20:00+08:00
 author: zhou-ming
 source: 公开交易公告整理
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 主要看三个维度：首付款与总金额的比例、里程碑付款的触发条件是否合理、以及销售分成比例。首付款占比过低而总额很高的交易，实际价值需要打折看待。
   - q: 为什么交易结构会越来越复杂？
     a: 因为买卖双方的风险偏好不同。买方希望把付款与研发进展挂钩，卖方希望尽早锁定现金。分期结构是双方妥协的结果，也反映了早期管线交易占比上升的趋势。
+cover: /images/news/health-pharma.webp
 ---
 
 ## 交易数量在涨，但结构在变

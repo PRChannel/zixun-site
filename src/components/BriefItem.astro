@@ -1,9 +1,9 @@
 ---
 /**
  * 紧凑列表条目：栏目标签 + 标题 + 时间。
- * 用于头版右侧速览列和栏目区块的次要条目。
+ * 用于门户三栏与栏目区块的次要位置，不配图。
  */
-import { getCategory, getAuthor } from '../site.config';
+import { getCategory } from '../site.config';
 import { articleUrl } from '../lib/articles';
 import { formatShort } from '../lib/format';
 import type { Article } from '../lib/articles';
@@ -12,27 +12,39 @@ interface Props {
   article: Article;
   /** 显示栏目标签 */
   showKicker?: boolean;
+  /** 配缩略图 */
+  thumb?: boolean;
 }
 
-const { article, showKicker = true } = Astro.props;
+const { article, showKicker = true, thumb = false } = Astro.props;
 const { data } = article;
 const cat = getCategory(data.category);
-const author = getAuthor(data.author);
+const imgSrc = data.cover
+  ? data.cover.replace('/images/news/', '/images/news/thumb/')
+  : undefined;
 ---
 
-<article class="brief" style={`--hue:${cat.hue}`}>
+<li class="headlines__item" style={`--hue:${cat.hue}`}>
+  <div>
+    <h3 class="headlines__title">
+      <a href={articleUrl(article)}>{data.title}</a>
+    </h3>
+    <div class="headlines__meta">
+      {
+        showKicker && (
+          <a class="headlines__cat" href={`/category/${cat.slug}/`}>
+            {cat.short}
+          </a>
+        )
+      }
+      <time datetime={data.pubDate.toISOString()}>{formatShort(data.pubDate)}</time>
+    </div>
+  </div>
   {
-    showKicker && (
-      <a class="kicker" href={`/category/${cat.slug}/`}>
-        {cat.name}
+    thumb && imgSrc && (
+      <a class="headlines__thumb" href={articleUrl(article)} tabindex="-1" aria-hidden="true">
+        <img src={imgSrc} alt="" width="640" height="360" loading="lazy" decoding="async" />
       </a>
     )
   }
-  <h3 class="brief__title">
-    <a href={articleUrl(article)}>{data.title}</a>
-  </h3>
-  <div class="brief__meta">
-    <time datetime={data.pubDate.toISOString()}>{formatShort(data.pubDate)}</time>
-    <span class="meta-dot">{author.name}</span>
-  </div>
-</article>
+</li>

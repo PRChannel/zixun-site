@@ -4,7 +4,7 @@ slug: quality-education-pivoting-to-study-tour
 description: 素质教育机构转向研学业务，研学的复购依赖课程设计深度与安全合规能力，单纯拼线路数量难以形成壁垒。
 category: education
 tags: [素质教育, 研学, 课程设计, 教育服务]
-pubDate: 2026-12-13
+pubDate: 2026-12-13T10:08:00+08:00
 author: editorial
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 主要涉及旅行社资质或相关经营范围、车辆与住宿合规、以及针对未成年人的安全管理规范。具体要求因地区而异，建议在开展业务前确认当地规定。
   - q: 研学业务怎么形成复购？
     a: 靠课程体系的连续性。如果机构能提供从小学到初中递进的课程体系，学生会在不同阶段持续参与，机构也能积累口碑。单一线路很难形成复购。
+cover: /images/news/education-studytour.webp
 ---
 
 ## 研学成了转型方向

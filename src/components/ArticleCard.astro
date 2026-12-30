@@ -1,8 +1,7 @@
 ---
 /**
- * 条目。
- * 不再是卡片：没有背景、边框、圆角和阴影，靠字号与栏线区分。
- * 列表页默认不带封面——真实媒体只有头条配图，其余靠文字密度。
+ * 条目：配图 + 栏目标签 + 标题 + 摘要 + 元信息。
+ * 门户站的做法：图片是主体，文字是说明。不加边框和阴影。
  */
 import { getCategory, getAuthor } from '../site.config';
 import { articleUrl, readingMinutes } from '../lib/articles';
@@ -17,6 +16,12 @@ interface Props {
   headingLevel?: 2 | 3;
   /** 显示栏目标签 */
   showKicker?: boolean;
+  /** 是否配图（有 cover 时才生效） */
+  showImage?: boolean;
+  /** 图片是否用缩略图版本 */
+  thumb?: boolean;
+  /** 首图是否优先加载（LCP） */
+  eager?: boolean;
 }
 
 const {
@@ -24,17 +29,42 @@ const {
   showDesc = true,
   headingLevel = 3,
   showKicker = true,
+  showImage = true,
+  thumb = false,
+  eager = false,
 } = Astro.props;
 const { data } = article;
 const cat = getCategory(data.category);
 const author = getAuthor(data.author);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+// 缩略图路径：/images/news/x.webp -> /images/news/thumb/x.webp
+const imgSrc =
+  thumb && data.cover
+    ? data.cover.replace('/images/news/', '/images/news/thumb/')
+    : data.cover;
 ---
 
 <article class="entry" style={`--hue:${cat.hue}`}>
   {
+    showImage && imgSrc && (
+      <a class="entry__media" href={articleUrl(article)} tabindex="-1" aria-hidden="true">
+        <img
+          src={imgSrc}
+          alt=""
+          width={thumb ? 640 : 1600}
+          height={thumb ? 360 : 900}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      </a>
+    )
+  }
+
+  {
     showKicker && (
-      <a class="kicker" href={`/category/${cat.slug}/`}>
+      <a class="entry__kicker" href={`/category/${cat.slug}/`}>
         {cat.name}
       </a>
     )
@@ -46,9 +76,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
   {showDesc && <p class="entry__desc">{data.description}</p>}
 
-  <div class="meta">
+  <div class="entry__meta">
     <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
-    <span class="meta-dot">{author.name}</span>
-    <span class="meta-dot">{readingMinutes(article)} 分钟读完</span>
+    <span>{author.name}</span>
+    <span>{readingMinutes(article)} 分钟</span>
   </div>
 </article>

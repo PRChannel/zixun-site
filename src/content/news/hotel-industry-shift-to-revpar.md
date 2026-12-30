@@ -4,7 +4,7 @@ slug: hotel-industry-shift-to-revpar
 description: 酒店经营重心从入住率转向单房收益，客源结构与直销渠道占比成为影响收益的关键变量。
 category: culture
 tags: [酒店, 文旅, 收益管理, 渠道管理]
-pubDate: 2026-12-12
+pubDate: 2026-12-12T15:02:00+08:00
 author: shen-yu
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: OTA 渠道通常收取一定比例佣金，直接压缩利润。直销渠道（官网、会员、小程序）不收佣金，能显著提升实际收益，但需要前期投入。
   - q: 中小单体酒店怎么做收益管理？
     a: 可以从三个基础动作开始：按季节和提前期调整价格、区分商旅与休闲客群设置不同产品、控制OTA 依赖度。这三项不需要复杂系统。
+cover: /images/news/culture-hotel.webp
 ---
 
 ## 入住率不是好指标

@@ -4,7 +4,7 @@ slug: energy-storage-projects-shift-to-revenue-model
 description: 储能装机规模持续增长，但项目收益越来越依赖电力市场交易能力，单纯依靠峰谷价差的模式面临挑战。
 category: energy
 tags: [储能, 新能源, 电力市场, 高端制造]
-pubDate: 2026-12-21
+pubDate: 2026-12-21T17:45:00+08:00
 author: lin-zhiyuan
 source: 公开政策文件与行业访谈
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 因为储能装机增加后，同一时段的充放电需求集中，价差会被自然压缩。同时部分省份调整了分时电价机制，价差结构发生变化。
   - q: 储能项目现在最需要什么能力？
     a: 交易与运营能力。设备成本已经大幅下降，能否在电力市场中获得合理收益，取决于运营团队对市场规则的理解和报价策略。
+cover: /images/news/energy-storage.webp
 ---
 
 ## 规模在涨，模式在变

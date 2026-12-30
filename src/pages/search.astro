@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+
+const title = '站内搜索';
+const description = `在 ${SITE.name} 全部文章中搜索标题、摘要、正文与企业名称。`;
+const path = '/search/';
+---
+
+<BaseLayout title={title} description={description} path={path} noindex={true}>
+  <div class="page-head">
+    <div class="container">
+      <nav aria-label="面包屑">
+        <ol class="breadcrumbs">
+          <li><a href="/">首页</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1 class="page-head__title">{title}</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="searchpage">
+      <form class="searchpage__form" id="search-form" action="/search/" method="get">
+        <input
+          type="search"
+          name="q"
+          id="search-input"
+          placeholder="输入关键词，如：人工智能、储能、出海"
+          autocomplete="off"
+          aria-label="搜索关键词"
+        />
+        <button type="submit">搜索</button>
+      </form>
+
+      <p class="searchpage__status" id="search-status">输入关键词开始搜索。</p>
+      <ul class="searchpage__results" id="search-results"></ul>
+
+      <noscript>
+        <p class="searchpage__status">
+          站内搜索需要启用 JavaScript。你可以直接浏览
+          <a href="/archive/">文章归档</a> 或
+          <a href="/sitemap-index.xml">站点地图</a>。
+        </p>
+      </noscript>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('search-input');
+      var status = document.getElementById('search-status');
+      var results = document.getElementById('search-results');
+      var form = document.getElementById('search-form');
+      var cache = null;
+
+      function esc(s) {
+        return s.replace(/[&<>"]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+      }
+
+      function mark(text, terms) {
+        var out = esc(text);
+        terms.forEach(function (t) {
+          if (!t) return;
+          var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+          out = out.replace(re, '<mark>$1</mark>');
+        });
+        return out;
+      }
+
+      function run(q) {
+        var terms = q.trim().split(/\s+/).filter(Boolean);
+        if (!terms.length) {
+          status.textContent = '输入关键词开始搜索。';
+          results.innerHTML = '';
+          return;
+        }
+        var hits = cache.filter(function (it) {
+          var hay = (it.t + ' ' + it.d + ' ' + it.g.join(' ') + ' ' + it.e + ' ' + it.b).toLowerCase();
+          return terms.every(function (t) {
+            return hay.indexOf(t.toLowerCase()) !== -1;
+          });
+        });
+
+        status.textContent = hits.length
+          ? '「' + q + '」找到 ' + hits.length + ' 篇'
+          : '「' + q + '」没有匹配结果';
+
+        results.innerHTML = hits
+          .map(function (it) {
+            return (
+              '<li><h3><a href="' + esc(it.u) + '">' + mark(it.t, terms) + '</a></h3>' +
+              '<p>' + esc(it.c) + ' · ' + mark(it.d, terms) + '</p></li>'
+            );
+          })
+          .join('');
+      }
+
+      function load(cb) {
+        if (cache) return cb();
+        status.textContent = '正在加载索引…';
+        fetch('/search-index.json')
+          .then(function (r) { return r.json(); })
+          .then(function (d) { cache = d; cb(); })
+          .catch(function () { status.textContent = '索引加载失败，请稍后重试。'; });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = input.value;
+        history.replaceState(null, '', '/search/?q=' + encodeURIComponent(q));
+        load(function () { run(q); });
+      });
+
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) {
+        input.value = q;
+        load(function () { run(q); });
+      }
+    })();
+  </script>
+</BaseLayout>

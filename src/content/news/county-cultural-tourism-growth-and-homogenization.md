@@ -4,7 +4,7 @@ slug: county-cultural-tourism-growth-and-homogenization
 description: 县域文旅接待量与收入持续增长，但大量项目陷入同质化改造，短期流量难以转化为复购与长期口碑。
 category: culture
 tags: [文化旅游, 县域经济, 目的地营销, 城市生活]
-pubDate: 2026-12-22
+pubDate: 2026-12-22T16:10:00+08:00
 author: shen-yu
 source: 公开统计数据与实地走访
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 常见表现是相似的古街样式、相似的灯光秀、相似的文创商品和相似的营销话术。游客在不同县域看到的体验高度雷同。
   - q: 县域文旅怎么做出差异化？
     a: 关键在于找到并放大一个难以复制的地方核心资产——可以是非遗工艺、特定物产、历史事件或独特的自然地貌。围绕这个资产做深，比堆砌通用项目更有效。
+cover: /images/news/culture-county.webp
 ---
 
 ## 增长是真实的

@@ -24,8 +24,8 @@ const path = '/about/';
 
   <div class="about">
     <div class="container">
-      <div style="max-width:920px">
-      <section class="prose" style="max-width:none">
+      <div class="about__body">
+      <section style="display:contents">
         <h2>我们做什么</h2>
         <p>
           {SITE.name}是一个面向企业与投资人的第三方资讯媒体。我们发布企业新闻稿、行业观察与深度解读，覆盖{CATEGORIES.map(
@@ -40,7 +40,7 @@ const path = '/about/';
         <p>为了让内容同时对读者和搜索引擎、AI 引擎负责，我们对每篇文章执行以下规范：</p>
       </section>
 
-      <ul class="spec-list" style="margin-block:1.5rem 2.5rem">
+      <ul>
         <li>每篇文章开头提供「核心要点」，用 3–6 条自洽的事实陈述概括全文结论。</li>
         <li>涉及企业主体时使用工商登记全称或官方公布的品牌名，避免简称造成歧义。</li>
         <li>所有数据标注口径与时间范围；引用的第三方数据注明来源。</li>
@@ -49,7 +49,7 @@ const path = '/about/';
         <li>企业新闻稿注明来源主体，版权归投稿方所有，本站仅作发布与编辑加工。</li>
       </ul>
 
-      <section class="prose" style="max-width:none">
+      <section style="display:contents">
         <h2>投稿与合作</h2>
         <p>{SITE.contact.submission}</p>
         <p>
@@ -63,14 +63,14 @@ const path = '/about/';
         <p>{SITE.reprint}</p>
       </section>
 
-      <section class="prose" id="authors" style="max-width:none;margin-top:2.5rem">
+      <section id="authors" style="display:contents">
         <h2>编辑团队</h2>
       </section>
 
-      <div class="grid grid--2" style="margin-top:1.5rem">
+      <div class="about__grid" style="margin-top:1.5rem">
         {
           AUTHORS.map((a) => (
-            <div class="author-card" style="--hue:356">
+            <div>
               <div class="author">
                 <div class="author__avatar" aria-hidden="true">
                   {a.name.slice(0, 1)}

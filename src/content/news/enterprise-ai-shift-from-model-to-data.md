@@ -4,7 +4,7 @@ slug: enterprise-ai-shift-from-model-to-data
 description: 推理成本两年内下降超过一个数量级，模型能力不再是主要瓶颈。企业 AI 项目的成败开始取决于数据治理水平与业务场景定义。
 category: tech
 tags: [人工智能, 大模型, 企业数字化, 数据治理]
-pubDate: 2026-12-27
+pubDate: 2026-12-27T10:35:00+08:00
 author: lin-zhiyuan
 source: 智讯观察采访与公开资料整理
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 不取决于规模，取决于质量和结构。一份经过整理、版本清晰、权限明确的 500 篇文档，效果通常好于 5 万篇无人维护的历史文件。
   - q: 为什么很多 RAG 项目回答准确率上不去？
     a: 常见原因有三个：文档切分把完整语义切断、检索召回的片段与问题不匹配、缺少对「无法回答」情况的明确处理。这三个环节都需要业务方参与调优，不能只交给技术团队。
+cover: /images/news/tech-datacenter.webp
 ---
 
 ## 成本曲线改变之后，瓶颈换了位置

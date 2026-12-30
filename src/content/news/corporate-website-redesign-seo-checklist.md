@@ -4,7 +4,7 @@ slug: corporate-website-redesign-seo-checklist
 description: 企业官网改版常把预算花在视觉上，却忽略结构化数据、页面加载速度与企业实体信息一致性，导致原有搜索权重流失。
 category: brand
 tags: [企业官网, 网站改版, SEO, 品牌传播]
-pubDate: 2026-12-19
+pubDate: 2026-12-19T09:55:00+08:00
 author: lin-zhiyuan
 source: 智讯观察编辑部
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 结构化数据是放在页面里的一段机器可读标注，用来说明这个页面讲的是什么类型的内容、涉及哪些实体。它帮助搜索引擎和 AI 引擎准确理解页面，避免误判。
   - q: 页面速度要优化到什么程度？
     a: 建议以移动端首屏加载在 2.5 秒内为目标。最大的两个优化项是图片（压缩格式、正确尺寸、懒加载）和字体（避免加载大体积中文字体文件）。
+cover: /images/news/brand-website.webp
 ---
 
 ## 改版最大的风险不是变丑

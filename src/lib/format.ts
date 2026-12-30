@@ -37,6 +37,18 @@ export function formatShort(date: Date): string {
   return shortFmt.format(date);
 }
 
+const timeFmt = new Intl.DateTimeFormat('zh-CN', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+  timeZone: TZ,
+});
+
+/** 15:02，用于即时新闻流 */
+export function formatTime(date: Date): string {
+  return timeFmt.format(date);
+}
+
 /** 机器可读：2026-12-29 */
 export function isoDate(date: Date): string {
   return new Intl.DateTimeFormat('en-CA', {

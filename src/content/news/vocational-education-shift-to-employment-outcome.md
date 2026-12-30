@@ -4,7 +4,7 @@ slug: vocational-education-shift-to-employment-outcome
 description: 职业教育机构的竞争重心从招生规模转向就业质量，按就业结果定价的付费模式在部分品类中出现。
 category: education
 tags: [职业教育, 技能培训, 就业, 教育科技]
-pubDate: 2026-12-23
+pubDate: 2026-12-23T15:26:00+08:00
 author: editorial
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 因为这能显著降低学员的决策门槛，同时倒逼机构提升课程与就业服务质量。但如果课程本身与岗位需求脱节，这个模式会带来较大的现金流压力。
   - q: 评估一家职业教育机构看什么？
     a: 看三个指标：合作企业名单的真实性与岗位数量、学员就业数据的统计口径（是否包含短期离职、是否只统计对口岗位）、以及课程内容是否随产业需求更新。
+cover: /images/news/education-vocational.webp
 ---
 
 ## 竞争重心从招生转向就业

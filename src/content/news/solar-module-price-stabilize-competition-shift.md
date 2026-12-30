@@ -4,7 +4,7 @@ slug: solar-module-price-stabilize-competition-shift
 description: 光伏组件价格企稳，行业竞争重心从制造端成本转向电站运营效率与电力交易能力，制造环节的差异化空间收窄。
 category: energy
 tags: [光伏, 新能源, 电力交易, 电站运营]
-pubDate: 2026-12-11
+pubDate: 2026-12-11T16:48:00+08:00
 author: lin-zhiyuan
 source: 公开数据与行业访谈
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 主要看用电负荷特性与电价机制。如果项目所在地的日间用电负荷与光伏出力匹配度高，自发自用比例高，收益就稳定。选址比装机规模更重要。
   - q: 制造企业做电站运营容易吗？
     a: 不容易。制造是标准化流程管理，运营是分散的资产管理和市场交易，组织能力差异大。成功案例通常是通过独立团队或收购来获得运营能力。
+cover: /images/news/energy-solar.webp
 ---
 
 ## 制造端的超额收益期结束了

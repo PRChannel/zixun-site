@@ -4,7 +4,7 @@ slug: discount-and-membership-stores-expansion
 description: 硬折扣店与会员店在同一批城市同步扩张，反映中等收入家庭在食品与日用品支出上更明确的性价比取向。
 category: consumer
 tags: [新消费, 零售渠道, 会员店, 折扣店]
-pubDate: 2026-12-26
+pubDate: 2026-12-26T11:48:00+08:00
 author: shen-yu
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 自有品牌在基础品类上具有价格优势，品牌商应聚焦在难以被替代的品类——有技术门槛、有信任门槛或有内容属性的产品，而不是在通用规格上打价格战。
   - q: 为什么很多折扣店扩张很快但单店盈利不稳定？
     a: 主要原因是供应链和自有品牌开发跟不上门店速度。折扣店的毛利极薄，一旦商品结构失衡或损耗率偏高，单店很容易从盈利转为亏损。
+cover: /images/news/consumer-store.webp
 ---
 
 ## 两条相反的开店曲线

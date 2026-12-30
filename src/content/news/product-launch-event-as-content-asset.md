@@ -4,7 +4,7 @@ slug: product-launch-event-as-content-asset
 description: 越来越多企业把发布会从单次活动改造成内容生产流程，一次发布会产出可长期复用的多形态内容资产。
 category: brand
 tags: [品牌传播, 发布会, 内容营销, 新闻稿]
-pubDate: 2026-12-20
+pubDate: 2026-12-20T08:30:00+08:00
 author: editorial
 source: 智讯观察编辑部
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 建议做成可长期访问的静态页面，包含完整演讲内容、参数表和问答。这种页面能被搜索引擎持续索引，直播回放则往往在活动后被淹没。
   - q: 中小企业没有大型发布会预算怎么办？
     a: 可以用线上发布替代。核心是准备好结构化的产品信息与要点，通过新闻稿和产品页发布，同样能被有效抓取和引用。
+cover: /images/news/brand-launch.webp
 ---
 
 ## 发布会是一次性活动还是内容资产

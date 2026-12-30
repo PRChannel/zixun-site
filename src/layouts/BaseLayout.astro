@@ -87,7 +87,7 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)" />
     <link rel="alternate" hreflang="zh-Hans" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
@@ -154,12 +154,14 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
   <body class={bodyClass}>
     <a class="skip-link" href="#main">跳到正文</a>
 
-    <header class="masthead">
-      <div class="masthead__meta">
-        <div class="container masthead__meta-inner">
-          <span class="masthead__date">{today}</span>
-          <span class="masthead__scale">{scaleText}</span>
-          <span class="masthead__tools">
+    <header>
+      <div class="topbar">
+        <div class="container topbar__inner">
+          <span class="topbar__date">{today}</span>
+          <span class="topbar__scale">{scaleText}</span>
+          <span class="topbar__tools">
+            <a href="/search/">搜索</a>
+            <a href="/archive/">归档</a>
             <a href="/rss.xml">RSS</a>
             <button id="theme-toggle" type="button" aria-label="切换深浅色主题">
               <span class="label-light">深色</span>
@@ -169,11 +171,36 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
         </div>
       </div>
 
-      <div class="container masthead__brand">
+      <div class="container brandbar">
         <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
           <span class="brand__name">{SITE.name}</span>
           <span class="brand__tagline">{SITE.tagline}</span>
         </a>
+
+        <form class="search" action="/search/" method="get" role="search">
+          <input
+            class="search__input"
+            type="search"
+            name="q"
+            placeholder="搜索标题、正文、企业名称"
+            aria-label="站内搜索"
+          />
+          <button class="search__btn" type="submit" aria-label="搜索">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4.2-4.2" />
+            </svg>
+          </button>
+        </form>
       </div>
 
       <nav class="nav" aria-label="栏目导航">
@@ -265,8 +292,7 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
           </p>
           <p>{SITE.contact.address}</p>
         </div>
-        <p class="footer__reprint">{SITE.reprint}</p>
-      </div>
+        <p class="footer__reprint">{SITE.reprint}</p>      </div>
     </footer>
 
     <!-- 主题切换：唯一的运行时脚本，约 400 字节 -->
@@ -288,16 +314,3 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
     </script>
   </body>
 </html>
-
-<style>
-  /* 主题切换按钮：文字按钮，浅色态显示「深色」，深色态显示「浅色」 */
-  .label-dark {
-    display: none;
-  }
-  [data-theme='dark'] .label-light {
-    display: none;
-  }
-  [data-theme='dark'] .label-dark {
-    display: inline;
-  }
-</style>

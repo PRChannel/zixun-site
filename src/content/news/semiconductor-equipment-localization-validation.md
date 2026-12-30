@@ -4,7 +4,7 @@ slug: semiconductor-equipment-localization-validation
 description: 国产半导体设备从「能不能用」进入「值不值得用」的阶段，客户评估标准从参数对标转向实际产线良率与稳定性数据。
 category: tech
 tags: [半导体, 国产替代, 高端制造, 供应链]
-pubDate: 2026-12-17
+pubDate: 2026-12-17T13:40:00+08:00
 author: lin-zhiyuan
 source: 智讯观察采访与公开资料整理
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 备件供应速度与现场服务响应是主要优势。产线停机的成本极高，响应时间短的供应商在综合评估中更有竞争力。
   - q: 设备厂商应该怎么建立客户信任？
     a: 积累并公开可引用的产线运行数据，包括连续运行时长、良率表现、维护频次。这些数据比参数表更能推动客户决策。
+cover: /images/news/tech-semicon.webp
 ---
 
 ## 从「能不能用」到「值不值得用」

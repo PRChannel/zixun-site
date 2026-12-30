@@ -4,7 +4,7 @@ slug: restaurant-chain-profit-shift-to-supply-chain
 description: 餐饮连锁门店端利润率持续承压，利润来源向供应链、加盟管理与数字化运营转移，门店数量不再是可靠的盈利指标。
 category: consumer
 tags: [餐饮连锁, 新消费, 供应链, 加盟管理]
-pubDate: 2026-12-16
+pubDate: 2026-12-16T14:50:00+08:00
 author: shen-yu
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 取决于规模。门店数量少时自建供应链的固定投入难以摊薄，通常不如外包。当门店规模达到一定阈值后，自建供应链既能降低成本，也能通过向加盟商供货获得稳定利润。
   - q: 加盟管理最需要注意什么？
     a: 质量一致性。加盟商在成本压力下容易降低原料标准，品牌方需要通过供应链管控、巡检与数字化手段保证出品一致性，否则品牌资产会被稀释。
+cover: /images/news/consumer-kitchen.webp
 ---
 
 ## 门店端的钱越来越难赚

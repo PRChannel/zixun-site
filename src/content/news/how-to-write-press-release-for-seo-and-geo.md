@@ -4,7 +4,7 @@ slug: how-to-write-press-release-for-seo-and-geo
 description: 一篇合格的企业新闻稿需要同时满足读者、搜索引擎和生成式引擎三种读者。核心是结论先行、实体明确、数据可核、来源可查。
 category: brand
 tags: [新闻稿, 内容营销, 品牌传播, GEO]
-pubDate: 2026-12-28
+pubDate: 2026-12-28T09:12:00+08:00
 author: editorial
 source: 智讯观察编辑部
 featured: true
@@ -21,6 +21,7 @@ faq:
     a: 要。指向企业官网、公告原文或权威第三方来源的链接既是可信度信号，也让搜索引擎与 AI 能关联到企业实体。建议控制在 2–5 个，避免堆砌。
   - q: 什么时候发稿效果最好？
     a: 工作日上午 9–11 点发布，配合渠道同步转发。发布后 24 小时内是收录窗口期，及时更新修改时间会重新触发抓取。
+cover: /images/news/brand-pressrelease.webp
 ---
 
 ## 为什么一篇稿件要面对三种读者

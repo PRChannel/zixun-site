@@ -4,7 +4,7 @@ slug: digital-health-from-software-to-outcome
 description: 数字医疗厂商的商业模式从软件订阅转向按效果付费，医院采购评估从功能清单转向临床与运营指标的实际改善。
 category: health
 tags: [数字医疗, 医疗信息化, 医院管理, 健康科技]
-pubDate: 2026-12-15
+pubDate: 2026-12-15T16:30:00+08:00
 author: zhou-ming
 source: 智讯观察行业观察
 keyPoints:
@@ -19,6 +19,7 @@ faq:
     a: 系统对接和临床流程适配。医院信息系统往往有多套且年代不同，接口打通的工作量常被低估；同时软件如果不符合医生实际工作流，会被闲置。
   - q: 厂商应该怎么证明自己的价值？
     a: 提供同类型医院的落地数据，包括指标改善幅度、上线周期、医生使用率。这些比功能演示更有说服力。
+cover: /images/news/health-hospital.webp
 ---
 
 ## 从功能清单到指标改善
