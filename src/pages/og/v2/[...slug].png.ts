@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
-import { SITE, getCategory } from '../../site.config';
-import { getArticles } from '../../lib/articles';
-import { formatDate } from '../../lib/format';
+import { SITE, getCategory } from '../../../site.config';
+import { getArticles } from '../../../lib/articles';
+import { formatDate } from '../../../lib/format';
 
 /**
  * OG 图片：1200×630 静态分享图。
@@ -190,7 +190,7 @@ export const GET: APIRoute = async ({ props }) => {
   return new Response(new Uint8Array(png), {
     headers: {
       'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'public, max-age=86400',
     },
   });
 };

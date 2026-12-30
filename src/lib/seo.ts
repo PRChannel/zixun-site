@@ -5,7 +5,7 @@ import { isoDateTime } from './format';
 
 const abs = (path: string) => new URL(path, SITE.url + '/').href;
 
-export const OG_IMAGE = (slug: string) => `/og/${slug}.png`;
+export const OG_IMAGE = (slug: string) => `/og/v2/${slug}.png`;
 
 /** 站点级实体：Organization + WebSite。首页与关于页使用。 */
 export function siteGraph() {
