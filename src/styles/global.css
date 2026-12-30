@@ -715,26 +715,8 @@ time {
   font-weight: 600;
 }
 
-.article-cover {
-  margin-block: 26px 30px;
-}
-
-.article-cover img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--paper-2);
-}
-
-.article-cover figcaption {
-  margin-top: 9px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ink-3);
-  text-align: center;
-}
-
 .prose {
+  margin-top: 26px;
   font-size: 17px;
   line-height: 1.9;
   color: var(--ink);

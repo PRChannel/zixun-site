@@ -86,23 +86,6 @@ const isUpdated = updated.valueOf() !== data.pubDate.valueOf();
             </div>
           </header>
 
-          {
-            data.cover && (
-              <figure class="article-cover">
-                <img
-                  src={data.cover}
-                  alt={data.coverAlt ?? data.title}
-                  width="1600"
-                  height="900"
-                  loading="eager"
-                  decoding="sync"
-                  fetchpriority="high"
-                />
-                {data.coverAlt && <figcaption>{data.coverAlt}</figcaption>}
-              </figure>
-            )
-          }
-
           <div class="prose">
             <Content />
           </div>
