@@ -4,7 +4,6 @@
  * 所有页面共用同一套 head 逻辑，保证 SEO 信号一致。
  */
 import { SITE, CATEGORIES, NAV_EXTRA } from '../site.config';
-import { getArticles } from '../lib/articles';
 import { formatMasthead } from '../lib/format';
 import '../styles/global.css';
 
@@ -56,10 +55,7 @@ const schemas = schema
     : [schema]
   : [];
 
-// 报头元信息条：日期 + 站点规模。静态构建时取一次即可
-const allArticles = await getArticles();
 const today = formatMasthead(new Date());
-const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇报道`;
 ---
 
 <!doctype html>
@@ -158,7 +154,6 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
       <div class="topbar">
         <div class="container topbar__inner">
           <span class="topbar__date">{today}</span>
-          <span class="topbar__scale">{scaleText}</span>
           <span class="topbar__tools">
             <a href="/search/">搜索</a>
             <a href="/archive/">归档</a>
@@ -281,7 +276,6 @@ const scaleText = `${CATEGORIES.length} 个栏目 · ${allArticles.length} 篇�
               <li><a href="/archive/">文章归档</a></li>
               <li><a href="/rss.xml">RSS 订阅</a></li>
               <li><a href="/sitemap-index.xml">站点地图</a></li>
-              <li><a href="/llms.txt">llms.txt（AI 索引）</a></li>
             </ul>
           </div>
         </div>

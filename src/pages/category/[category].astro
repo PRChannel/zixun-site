@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
 import { CATEGORIES, SITE } from '../../site.config';
-import { getArticles } from '../../lib/articles';
+import { getArticles, articleUrl } from '../../lib/articles';
 import { listGraph } from '../../lib/seo';
+import { formatShort } from '../../lib/format';
 
 export async function getStaticPaths() {
   const all = await getArticles();
@@ -35,7 +35,7 @@ const schema = listGraph({
 ---
 
 <BaseLayout title={title} description={description} path={path} schema={schema}>
-  <div class="page-head" style={`--hue:${category.hue}`}>
+  <div class="page-head">
     <div class="container">
       <nav aria-label="面包屑">
         <ol class="breadcrumbs">
@@ -45,23 +45,41 @@ const schema = listGraph({
       </nav>
       <h1 class="page-head__title">{category.name}</h1>
       <p class="page-head__desc">{category.description}</p>
-      <p class="page-head__count">
-        共 {articles.length} 篇 · {SITE.name} {category.short}频道
-      </p>
+      <p class="page-head__count">共 {articles.length} 篇 · {SITE.name} {category.short}频道</p>
     </div>
   </div>
 
-  <section>
+  <section class="stream">
     <div class="container">
       {
         articles.length > 0 ? (
-          <div class="grid grid--list" style={`--hue:${category.hue}`}>
-            {articles.map((a) => (
-              <ArticleCard article={a} headingLevel={2} />
-            ))}
-          </div>
+          articles.map((a) => (
+            <article class="stream__item">
+              <time class="stream__date" datetime={a.data.pubDate.toISOString()}>
+                {formatShort(a.data.pubDate)}
+              </time>
+              <div>
+                <h2 class="stream__title">
+                  <a href={articleUrl(a)}>{a.data.title}</a>
+                </h2>
+                <p class="stream__desc">{a.data.description}</p>
+              </div>
+              {a.data.cover && (
+                <a class="stream__media" href={articleUrl(a)} tabindex="-1" aria-hidden="true">
+                  <img
+                    src={a.data.cover.replace('/images/news/', '/images/news/thumb/')}
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              )}
+            </article>
+          ))
         ) : (
-          <p style="color:var(--ink-3)">该栏目暂无文章。</p>
+          <p style="color:var(--ink-3);padding:32px 0">该栏目暂无文章。</p>
         )
       }
     </div>

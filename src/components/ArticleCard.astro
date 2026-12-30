@@ -1,26 +1,18 @@
 ---
 /**
- * 条目：配图 + 栏目标签 + 标题 + 摘要 + 元信息。
- * 门户站的做法：图片是主体，文字是说明。不加边框和阴影。
+ * 图文条目：图片 + 标题 + 简短说明 + 日期。
+ * 无边框、无徽章、无阅读时长。
  */
-import { getCategory, getAuthor } from '../site.config';
-import { articleUrl, readingMinutes } from '../lib/articles';
-import { formatDate } from '../lib/format';
+import { articleUrl } from '../lib/articles';
+import { formatShort } from '../lib/format';
 import type { Article } from '../lib/articles';
 
 interface Props {
   article: Article;
-  /** 是否显示摘要 */
   showDesc?: boolean;
-  /** 标题级别 */
   headingLevel?: 2 | 3;
-  /** 显示栏目标签 */
-  showKicker?: boolean;
-  /** 是否配图（有 cover 时才生效） */
   showImage?: boolean;
-  /** 图片是否用缩略图版本 */
   thumb?: boolean;
-  /** 首图是否优先加载（LCP） */
   eager?: boolean;
 }
 
@@ -28,24 +20,20 @@ const {
   article,
   showDesc = true,
   headingLevel = 3,
-  showKicker = true,
   showImage = true,
-  thumb = false,
+  thumb = true,
   eager = false,
 } = Astro.props;
 const { data } = article;
-const cat = getCategory(data.category);
-const author = getAuthor(data.author);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
-// 缩略图路径：/images/news/x.webp -> /images/news/thumb/x.webp
 const imgSrc =
   thumb && data.cover
     ? data.cover.replace('/images/news/', '/images/news/thumb/')
     : data.cover;
 ---
 
-<article class="entry" style={`--hue:${cat.hue}`}>
+<article class="entry">
   {
     showImage && imgSrc && (
       <a class="entry__media" href={articleUrl(article)} tabindex="-1" aria-hidden="true">
@@ -62,14 +50,6 @@ const imgSrc =
     )
   }
 
-  {
-    showKicker && (
-      <a class="entry__kicker" href={`/category/${cat.slug}/`}>
-        {cat.name}
-      </a>
-    )
-  }
-
   <Heading class="entry__title">
     <a href={articleUrl(article)}>{data.title}</a>
   </Heading>
@@ -77,8 +57,6 @@ const imgSrc =
   {showDesc && <p class="entry__desc">{data.description}</p>}
 
   <div class="entry__meta">
-    <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
-    <span>{author.name}</span>
-    <span>{readingMinutes(article)} 分钟</span>
+    <time datetime={data.pubDate.toISOString()}>{formatShort(data.pubDate)}</time>
   </div>
 </article>

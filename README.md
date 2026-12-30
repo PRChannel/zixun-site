@@ -83,7 +83,7 @@ DNS 生效后 GitHub 会自动签发 HTTPS 证书。
 
 - 每页独立 title、description、canonical，URL 统一为目录式（`/news/xxx/`）
 - JSON-LD 结构化数据：
-  - 文章页：`NewsArticle` + `BreadcrumbList` + `FAQPage`
+  - 文章页：`NewsArticle` + `BreadcrumbList`
   - 列表页：`CollectionPage` + `ItemList` + `BreadcrumbList`
   - 首页与关于页：`NewsMediaOrganization` + `WebSite`
 - 自动生成 `sitemap-index.xml`（含 lastmod）与 `robots.txt`
@@ -96,12 +96,11 @@ DNS 生效后 GitHub 会自动签发 HTTPS 证书。
 ## GEO（生成式引擎优化）做了什么
 
 - `llms.txt` — 站点索引，告诉 AI 这个站是什么、有哪些栏目、哪篇文章讲什么
-- `llms-full.txt` — 全文索引，每篇文章带核心要点与正文纯文本
+- `llms-full.txt` — 全文索引，包含每篇文章的正文纯文本
 - `robots.txt` 明确放行 AI 爬虫：GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、
   Claude-SearchBot、PerplexityBot、Google-Extended、Applebot-Extended、DoubaoBot、
   DeepSeekBot、CCBot
-- 每篇文章开头有「核心要点」块，3–6 条自洽的事实陈述，可被直接摘录引用
-- 可见 FAQ 板块，同时输出 `FAQPage` 结构化数据
+- 文章 schema 的 `abstract` 由 frontmatter 中的 `keyPoints` 生成，供机器摘要使用；页面本身保持通讯社式纯阅读排版，不展示要点或问答模块
 - 文章 schema 含 `abstract`、`wordCount`、`dateModified`、作者资历（E-E-A-T）
 - 涉及企业主体时输出 `about` 实体标注
 
@@ -113,7 +112,7 @@ src/
 ├── content.config.ts       # 文章 frontmatter 校验规则
 ├── content/news/*.md        # 文章内容
 ├── layouts/BaseLayout.astro # 页面骨架与 head
-├── components/             # 卡片、要点块、FAQ、作者卡、自动封面
+├── components/             # 图文条目、纯标题条目
 ├── lib/                    # 文章查询、SEO/GEO 结构化数据、日期格式
 ├── pages/                  # 路由：首页、文章、栏目、标签、归档、RSS、llms.txt、OG 图
 └── styles/global.css       # 全站样式（设计令牌 + 组件）
@@ -127,9 +126,9 @@ public/                     # 静态资源、CNAME
 写稿时建议遵循以下规范，这也是站内内容的质量标准：
 
 1. 标题包含企业全称与事件核心动词，20–32 字
-2. 开头给出 3–6 条核心要点，每条是自洽的事实陈述
-3. 正文小标题写成用户会搜的问题形式
+2. 导语用一两句交代事实结论，不堆修辞
+3. 正文按事实顺序展开，小标题简洁
 4. 数据标注口径与时间范围
 5. 涉及企业主体使用工商登记全称
-6. 末尾给出 2–4 条常见问题
+6. `keyPoints` 只写入 frontmatter 供结构化数据摘要使用，不在页面展示
 7. 改稿后更新 `updatedDate`

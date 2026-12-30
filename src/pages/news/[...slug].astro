@@ -1,31 +1,23 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import KeyPoints from '../../components/KeyPoints.astro';
-import FaqSection from '../../components/FaqSection.astro';
-import AuthorCard from '../../components/AuthorCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { SITE, getAuthor, getCategory } from '../../site.config';
+import { SITE, getCategory } from '../../site.config';
 import {
   getArticles,
   getRelated,
   articleUrl,
-  readingMinutes,
-  wordCount,
   type Article,
 } from '../../lib/articles';
 import { articleGraph, OG_IMAGE } from '../../lib/seo';
-import { formatDate, isoDateTime } from '../../lib/format';
+import { formatDate, formatShort, isoDateTime } from '../../lib/format';
 
 export async function getStaticPaths() {
   const all = await getArticles();
-  return all.map((article) => {
-    const related = getRelated(article, all, 3);
-    return {
-      params: { slug: article.data.slug },
-      props: { article, related },
-    };
-  });
+  return all.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article, related: getRelated(article, all, 6) },
+  }));
 }
 
 interface Props {
@@ -36,15 +28,10 @@ interface Props {
 const { article, related } = Astro.props;
 const { data } = article;
 const cat = getCategory(data.category);
-const author = getAuthor(data.author);
 
-const { Content, headings } = await render(article);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-
+const { Content } = await render(article);
 const updated = data.updatedDate ?? data.pubDate;
 const isUpdated = updated.valueOf() !== data.pubDate.valueOf();
-
-const schema = articleGraph(article);
 ---
 
 <BaseLayout
@@ -53,7 +40,7 @@ const schema = articleGraph(article);
   path={articleUrl(article)}
   ogType="article"
   image={OG_IMAGE(data.slug)}
-  schema={schema}
+  schema={articleGraph(article)}
   noindex={data.noindex}
   bodyClass="is-article"
   article={{
@@ -61,10 +48,10 @@ const schema = articleGraph(article);
     modifiedTime: isoDateTime(updated),
     section: cat.name,
     tags: data.tags,
-    author: author.name,
+    author: SITE.publisher.name,
   }}
 >
-  <div class="article-shell" style={`--hue:${cat.hue}`}>
+  <div class="article-shell">
     <div class="container">
       <nav aria-label="面包屑">
         <ol class="breadcrumbs">
@@ -77,36 +64,26 @@ const schema = articleGraph(article);
       <div class="article-layout">
         <article>
           <header class="article-header">
-            <div>
-              <a class="kicker" href={`/category/${cat.slug}/`}>{cat.name}</a>
-            </div>
+            <a class="article-kicker" href={`/category/${cat.slug}/`}>
+              {cat.name}
+            </a>
 
             <h1 class="article-title">{data.title}</h1>
 
             <p class="article-standfirst">{data.description}</p>
 
-            <div class="article-meta">
-              <span>
-                作者 <a href="/about/#authors">{author.name}</a>
-              </span>
-              <span>
-                发布于
-                <time datetime={isoDateTime(data.pubDate)}>
-                  {formatDate(data.pubDate)}
-                </time>
-              </span>
+            <div class="article-byline">
+              {data.source && <span>{data.source}</span>}
+              <time datetime={isoDateTime(data.pubDate)}>
+                {formatDate(data.pubDate)}
+              </time>
               {
                 isUpdated && (
                   <span>
-                    更新于
-                    <time datetime={isoDateTime(updated)}>
-                      {formatDate(updated)}
-                    </time>
+                    更新于 {formatDate(updated)}
                   </span>
                 )
               }
-              <span>{readingMinutes(article)} 分钟读完 · {wordCount(article)} 字</span>
-              {data.source && <span>来源：{data.source}</span>}
             </div>
           </header>
 
@@ -116,8 +93,8 @@ const schema = articleGraph(article);
                 <img
                   src={data.cover}
                   alt={data.coverAlt ?? data.title}
-                  width="1200"
-                  height="675"
+                  width="1600"
+                  height="900"
                   loading="eager"
                   decoding="sync"
                   fetchpriority="high"
@@ -127,86 +104,51 @@ const schema = articleGraph(article);
             )
           }
 
-          <KeyPoints points={data.keyPoints} />
-
           <div class="prose">
             <Content />
           </div>
 
-          {data.faq.length > 0 && <FaqSection items={data.faq} />}
-
-          {
-            data.tags.length > 0 && (
-              <div class="tag-row" aria-label="标签">
-                {data.tags.map((t) => (
-                  <a class="tag" href={`/tag/${encodeURIComponent(t)}/`}>
-                    #{t}
+          <div class="article-tail">
+            {
+              data.sourceUrl && (
+                <p>
+                  原文来源：
+                  <a href={data.sourceUrl} rel="noopener nofollow" target="_blank">
+                    {data.source ?? data.sourceUrl}
                   </a>
-                ))}
-              </div>
-            )
-          }
-
-          {
-            data.sourceUrl && (
-              <p class="notice">
-                本文信息来源：
-                <a href={data.sourceUrl} rel="noopener nofollow" target="_blank">
-                  {data.source ?? data.sourceUrl}
-                </a>
-                。
-              </p>
-            )
-          }
-
-          <p class="notice">{SITE.reprint}</p>
+                </p>
+              )
+            }
+            <p>{SITE.reprint}</p>
+          </div>
         </article>
 
-        <aside class="sidebar">
-          {
-            toc.length > 0 && (
-              <nav class="panel" aria-labelledby="toc-title">
-                <p class="panel__title" id="toc-title">
-                  本文目录
-                </p>
-                <ul class="toc">
-                  {toc.map((h) => (
-                    <li data-depth={h.depth}>
-                      <a href={`#${h.slug}`}>{h.text}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )
-          }
-
-          <AuthorCard author={author} />
-
-          {
-            data.client && (
-              <section class="panel">
-                <p class="panel__title">相关主体</p>
-                <p style="font-weight:700">{data.client}</p>
-                <p style="margin-top:.5rem;font-size:.86rem;color:var(--ink-2);line-height:1.7">
-                  本文涉及的企业主体名称已按原文标注，便于检索与引用。
-                </p>
-              </section>
-            )
-          }
-        </aside>
+        {
+          related.length > 0 && (
+            <aside class="rail" aria-label="更多阅读">
+              <p class="rail__title">更多阅读</p>
+              <ul class="rail__list">
+                {related.slice(0, 6).map((a) => (
+                  <li>
+                    <a href={articleUrl(a)}>{a.data.title}</a>
+                    <time datetime={a.data.pubDate.toISOString()}>
+                      {formatShort(a.data.pubDate)}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
       </div>
 
       {
         related.length > 0 && (
           <section class="related" aria-labelledby="related-title">
-            <div class="section__head">
-              <h2 class="section__title" id="related-title">
-                相关文章
-              </h2>
-            </div>
-            <div class="grid">
-              {related.map((a) => (
-                <ArticleCard article={a} headingLevel={3} />
+            <h2 class="related__title" id="related-title">相关阅读</h2>
+            <div class="related__grid">
+              {related.slice(0, 3).map((a) => (
+                <ArticleCard article={a} headingLevel={3} showDesc={false} />
               ))}
             </div>
           </section>

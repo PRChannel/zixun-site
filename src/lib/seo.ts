@@ -54,7 +54,7 @@ export function siteGraph() {
   return { '@context': 'https://schema.org', '@graph': [org, website] };
 }
 
-/** 文章页：NewsArticle + BreadcrumbList (+ FAQPage) */
+/** 文章页：NewsArticle + BreadcrumbList。页面不展示问答区块，因此不输出 FAQPage。 */
 export function articleGraph(article: Article) {
   const d = describe(article);
   const url = abs(d.url);
@@ -121,21 +121,10 @@ export function articleGraph(article: Article) {
     ],
   };
 
-  const graph: Record<string, unknown>[] = [newsArticle, breadcrumb];
-
-  if (article.data.faq.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': url + '#faq',
-      mainEntity: article.data.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    });
-  }
-
-  return { '@context': 'https://schema.org', '@graph': graph };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [newsArticle, breadcrumb],
+  };
 }
 
 /** 列表页：CollectionPage + ItemList + BreadcrumbList */

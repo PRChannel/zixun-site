@@ -2,176 +2,186 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import BriefItem from '../components/BriefItem.astro';
-import { SITE, getCategory, getAuthor } from '../site.config';
-import {
-  getArticles,
-  getArticlesByCategory,
-  articleUrl,
-  readingMinutes,
-  wordCount,
-} from '../lib/articles';
+import { SITE, getCategory } from '../site.config';
+import { getArticles, getArticlesByCategory, articleUrl } from '../lib/articles';
 import { siteGraph } from '../lib/seo';
-import { formatDate, formatTime, formatShort } from '../lib/format';
+import { formatDate, formatShort } from '../lib/format';
 
 const all = await getArticles();
-
-// 头条：优先 featured，其次最新
 const featured = all.find((a) => a.data.featured) ?? all[0];
 const rest = all.filter((a) => a.data.slug !== featured?.data.slug);
 
-// 门户三栏
-const headlines = rest.slice(0, 8); // 要闻：带缩略图
-const hot = [...all].sort((a, b) => wordCount(b) - wordCount(a)).slice(0, 10); // 热榜：按篇幅
-const live = all.slice(0, 9); // 即时：按时间
-
+const leadRail = rest.slice(0, 4);
 const byCategory = await getArticlesByCategory();
-const catBlocks = byCategory.filter((b) => b.articles.length > 0);
-
-// 图集：取有封面的前 6 篇
-const gallery = all.filter((a) => a.data.cover).slice(0, 6);
-
-const title = `${SITE.name} — ${SITE.tagline}`;
-const description = SITE.description;
+// 稿量充足的栏目单独成板块；稿量少的合并为频道矩阵，避免大片空列
+const majorBlocks = byCategory.filter((b) => b.articles.length >= 4);
+const minorBlocks = byCategory.filter((b) => b.articles.length > 0 && b.articles.length < 4);
+// 图片报道只取真实新闻照片（客户稿件），不用排版封面
+const gallery = all.filter((a) => a.data.cover && a.data.client).slice(0, 4);
 
 const featuredCat = featured ? getCategory(featured.data.category) : null;
-const featuredAuthor = featured ? getAuthor(featured.data.author) : null;
 ---
 
-<BaseLayout title={title} description={description} path="/" schema={siteGraph()}>
-  {/* ── 头条区：黑底，摄影主导 ───────────────────────── */}
+<BaseLayout
+  title={`${SITE.name} — ${SITE.tagline}`}
+  description={SITE.description}
+  path="/"
+  schema={siteGraph()}
+>
+  {/* 头条：白底，大图与标题并置 */}
   {
-    featured && (
-      <section class="hero" style={`--hue:${featuredCat.hue}`}>
-        <div class="container hero__grid">
-          <a
-            class="hero__media"
-            href={articleUrl(featured)}
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            {featured.data.cover && (
-              <img
-                src={featured.data.cover}
-                alt=""
-                width="1600"
-                height="900"
-                loading="eager"
-                decoding="sync"
-                fetchpriority="high"
-              />
-            )}
-          </a>
-
-          <div class="hero__body">
-            <a class="hero__kicker" href={`/category/${featuredCat.slug}/`}>
-              头条 · {featuredCat.name}
+    featured && featuredCat && (
+      <section class="lead">
+        <div class="container">
+          <div class="lead__grid">
+            <a
+              class="lead__media"
+              href={articleUrl(featured)}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              {featured.data.cover && (
+                <img
+                  src={featured.data.cover}
+                  alt=""
+                  width="1600"
+                  height="900"
+                  loading="eager"
+                  decoding="sync"
+                  fetchpriority="high"
+                />
+              )}
             </a>
 
-            <h1 class="hero__title">
-              <a href={articleUrl(featured)}>{featured.data.title}</a>
-            </h1>
+            <div class="lead__body">
+              <a class="lead__kicker" href={`/category/${featuredCat.slug}/`}>
+                {featuredCat.name}
+              </a>
 
-            <p class="hero__desc">{featured.data.description}</p>
+              <h1 class="lead__title">
+                <a href={articleUrl(featured)}>{featured.data.title}</a>
+              </h1>
 
-            <ul class="hero__points">
-              {featured.data.keyPoints.slice(0, 3).map((p) => (
-                <li>{p}</li>
+              <p class="lead__desc">{featured.data.description}</p>
+
+              <div class="lead__meta">
+                <time datetime={featured.data.pubDate.toISOString()}>
+                  {formatDate(featured.data.pubDate)}
+                </time>
+                {featured.data.source && <span>{featured.data.source}</span>}
+              </div>
+            </div>
+          </div>
+
+          <div class="lead-rail">
+            <ul class="lead-rail__inner">
+              {leadRail.map((a) => (
+                <li class="lead-rail__item">
+                  <h2 class="lead-rail__title">
+                    <a href={articleUrl(a)}>{a.data.title}</a>
+                  </h2>
+                  <div class="lead-rail__meta">
+                    <time datetime={a.data.pubDate.toISOString()}>
+                      {formatShort(a.data.pubDate)}
+                    </time>
+                  </div>
+                </li>
               ))}
             </ul>
-
-            <div class="hero__meta">
-              <time datetime={featured.data.pubDate.toISOString()}>
-                {formatDate(featured.data.pubDate)}
-              </time>
-              <a href="/about/#authors">{featuredAuthor.name}</a>
-              <span>{readingMinutes(featured)} 分钟读完</span>
-            </div>
           </div>
         </div>
       </section>
     )
   }
 
-  {/* ── 门户三栏：要闻 / 热榜 / 即时 ─────────────────── */}
-  <section class="portal">
-    <div class="container portal__grid">
-      <div class="portal__col">
-        <div>
-          <div class="mod-head">
-            <span class="mod-head__bar"></span>
-            <h2 class="mod-head__title">要闻</h2>
-            <a class="mod-head__more" href="/archive/">全部 →</a>
-          </div>
-          <ul class="headlines headlines--thumb">
-            {headlines.map((a) => (
-              <BriefItem article={a} thumb={true} />
-            ))}
-          </ul>
-        </div>
-      </div>
+  {/* 频道矩阵：每栏一条重点图文 + 纯标题列表 */}
+  <div class="desks">
+    {
+      majorBlocks.map(({ category, articles }) => {
+        const [lead, ...others] = articles;
+        return (
+          <section class="desk">
+            <div class="container">
+              <div class="desk__head">
+                <h2 class="desk__name">
+                  <a href={`/category/${category.slug}/`}>{category.name}</a>
+                </h2>
+                <span class="desk__line" aria-hidden="true" />
+                <a class="desk__more" href={`/category/${category.slug}/`}>
+                  更多 →
+                </a>
+              </div>
 
-      <div class="portal__col">
-        <div>
-          <div class="mod-head">
-            <span class="mod-head__bar"></span>
-            <h2 class="mod-head__title">热读榜</h2>
-          </div>
-          <ol class="rank">
-            {hot.map((a) => (
-              <li>
-                <span class="rank__num">{hot.indexOf(a) + 1}</span>
-                <div>
-                  <h3 class="rank__title">
-                    <a href={articleUrl(a)}>{a.data.title}</a>
-                  </h3>
-                  <div class="rank__meta">
-                    {getCategory(a.data.category).short} ·{' '}
-                    {formatShort(a.data.pubDate)}
+              <div class="desk__grid">
+                {lead && (
+                  <div class="desk__lead">
+                    <ArticleCard
+                      article={lead}
+                      headingLevel={3}
+                      showDesc={true}
+                      showImage={true}
+                      thumb={true}
+                    />
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+                )}
+                {[0, 1, 2].map((col) => (
+                  <ul class="desk__list">
+                    {others.slice(col * 2, col * 2 + 2).map((a) => (
+                      <BriefItem article={a} />
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
 
-      <div class="portal__col">
-        <div>
-          <div class="mod-head">
-            <span class="mod-head__bar"></span>
-            <h2 class="mod-head__title">即时发布</h2>
-            <a class="mod-head__more" href="/rss.xml">RSS</a>
+  {/* 稿量较少的栏目：紧凑频道矩阵 */}
+  {
+    minorBlocks.length > 0 && (
+      <section class="channels">
+        <div class="container">
+          <div class="desk__head">
+            <h2 class="desk__name">更多频道</h2>
+            <span class="desk__line" aria-hidden="true" />
           </div>
-          <ul class="live">
-            {live.map((a) => (
-              <li>
-                <time class="live__time" datetime={a.data.pubDate.toISOString()}>
-                  {formatTime(a.data.pubDate)}
-                </time>
-                <span class="live__title">
-                  <a href={articleUrl(a)}>{a.data.title}</a>
-                </span>
-              </li>
+          <div class="channels__grid">
+            {minorBlocks.map(({ category, articles }) => (
+              <div>
+                <h3 class="channel__name">
+                  <a href={`/category/${category.slug}/`}>{category.name}</a>
+                </h3>
+                <ul class="channel__list">
+                  {articles.slice(0, 3).map((a) => (
+                    <li>
+                      <a href={articleUrl(a)}>{a.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
-  {/* ── 图集 ─────────────────────────────────────────── */}
+  {/* 图片报道 */}
   {
     gallery.length > 0 && (
-      <section class="section">
+      <section class="visual">
         <div class="container">
-          <div class="section__head">
-            <span class="section__bar"></span>
-            <h2 class="section__title">图片报道</h2>
+          <div class="desk__head">
+            <h2 class="desk__name">图片报道</h2>
+            <span class="desk__line" aria-hidden="true" />
           </div>
-          <div class="gallery">
+          <div class="visual__grid">
             {gallery.map((a) => (
-              <a class="gallery__item" href={articleUrl(a)}>
-                <span class="gallery__media">
+              <figure class="visual__item">
+                <a href={articleUrl(a)} tabindex="-1" aria-hidden="true">
                   <img
                     src={a.data.cover!.replace('/images/news/', '/images/news/thumb/')}
                     alt=""
@@ -180,43 +190,15 @@ const featuredAuthor = featured ? getAuthor(featured.data.author) : null;
                     loading="lazy"
                     decoding="async"
                   />
-                </span>
-                <span class="gallery__caption">{a.data.title}</span>
-              </a>
+                </a>
+                <figcaption class="visual__caption">
+                  <a href={articleUrl(a)}>{a.data.title}</a>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
     )
-  }
-
-  {/* ── 栏目区块 ─────────────────────────────────────── */}
-  {
-    catBlocks.map(({ category, articles }) => {
-      const [lead, ...others] = articles;
-      return (
-        <section class="section" style={`--hue:${category.hue}`}>
-          <div class="container">
-            <div class="section__head">
-              <span class="section__bar"></span>
-              <h2 class="section__title">
-                <a href={`/category/${category.slug}/`}>{category.name}</a>
-              </h2>
-              <a class="section__more" href={`/category/${category.slug}/`}>
-                更多{category.short}资讯 →
-              </a>
-            </div>
-            <div class="cat-block">
-              {lead && <ArticleCard article={lead} headingLevel={3} showKicker={false} />}
-              <ul class="headlines">
-                {others.slice(0, 5).map((a) => (
-                  <BriefItem article={a} showKicker={false} />
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      );
-    })
   }
 </BaseLayout>

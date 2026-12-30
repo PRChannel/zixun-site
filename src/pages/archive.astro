@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, getCategory } from '../site.config';
+import { SITE } from '../site.config';
 import { getArticles, articleUrl } from '../lib/articles';
 import { listGraph } from '../lib/seo';
 import { formatShort, yearOf } from '../lib/format';
@@ -55,22 +55,19 @@ const schema = listGraph({
           <section class="archive__year">
             <h2 class="archive__year-num">{year}</h2>
             <ul class="archive__list">
-              {list.map((a) => {
-                const cat = getCategory(a.data.category);
-                return (
-                  <li style={`--hue:${cat.hue}`}>
-                    <time
-                      class="archive__date"
-                      datetime={a.data.pubDate.toISOString()}
-                    >
-                      {formatShort(a.data.pubDate)}
-                    </time>
-                    <h3 class="archive__title">
-                      <a href={articleUrl(a)}>{a.data.title}</a>
-                    </h3>
-                  </li>
-                );
-              })}
+              {list.map((a) => (
+                <li>
+                  <time
+                    class="archive__date"
+                    datetime={a.data.pubDate.toISOString()}
+                  >
+                    {formatShort(a.data.pubDate)}
+                  </time>
+                  <h3 class="archive__title">
+                    <a href={articleUrl(a)}>{a.data.title}</a>
+                  </h3>
+                </li>
+              ))}
             </ul>
           </section>
         ))

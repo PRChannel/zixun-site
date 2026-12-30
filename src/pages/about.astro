@@ -9,7 +9,7 @@ const path = '/about/';
 ---
 
 <BaseLayout title={title} description={description} path={path} schema={siteGraph()}>
-  <div class="page-head" style="--hue:356">
+  <div class="page-head">
     <div class="container">
       <nav aria-label="面包屑">
         <ol class="breadcrumbs">
@@ -25,7 +25,6 @@ const path = '/about/';
   <div class="about">
     <div class="container">
       <div class="about__body">
-      <section style="display:contents">
         <h2>我们做什么</h2>
         <p>
           {SITE.name}是一个面向企业与投资人的第三方资讯媒体。我们发布企业新闻稿、行业观察与深度解读，覆盖{CATEGORIES.map(
@@ -33,23 +32,18 @@ const path = '/about/';
           ).join('、')}等领域。
         </p>
         <p>
-          我们的读者主要是企业管理者、市场与公关负责人、投资人以及关注产业趋势的从业者。因此每一篇稿件都按「结论先行、事实可核、来源可查」的标准编辑。
+          我们的读者主要是企业管理者、市场与公关负责人、投资人以及关注产业趋势的从业者。稿件按事实准确、来源清晰、表述克制的原则编辑。
         </p>
 
         <h2>内容标准</h2>
-        <p>为了让内容同时对读者和搜索引擎、AI 引擎负责，我们对每篇文章执行以下规范：</p>
-      </section>
+        <ul>
+          <li>标题与导语包含企业主体和事件核心，避免空泛修辞。</li>
+          <li>涉及企业时使用工商登记全称或官方公布的品牌名，避免简称造成歧义。</li>
+          <li>所有数据标注口径与时间范围；引用的第三方数据注明来源。</li>
+          <li>企业新闻稿注明来源主体，版权归投稿方所有，本站仅作发布与编辑加工。</li>
+          <li>改稿后更新修改时间，不删除原始发布记录。</li>
+        </ul>
 
-      <ul>
-        <li>每篇文章开头提供「核心要点」，用 3–6 条自洽的事实陈述概括全文结论。</li>
-        <li>涉及企业主体时使用工商登记全称或官方公布的品牌名，避免简称造成歧义。</li>
-        <li>所有数据标注口径与时间范围；引用的第三方数据注明来源。</li>
-        <li>稿件末尾保留「常见问题」板块，直接回答读者最可能提出的问题。</li>
-        <li>改稿后更新修改时间，不删除原始发布记录。</li>
-        <li>企业新闻稿注明来源主体，版权归投稿方所有，本站仅作发布与编辑加工。</li>
-      </ul>
-
-      <section style="display:contents">
         <h2>投稿与合作</h2>
         <p>{SITE.contact.submission}</p>
         <p>
@@ -61,50 +55,32 @@ const path = '/about/';
 
         <h2>版权说明</h2>
         <p>{SITE.reprint}</p>
-      </section>
 
-      <section id="authors" style="display:contents">
-        <h2>编辑团队</h2>
-      </section>
+        <section id="authors">
+          <h2>编辑团队</h2>
+        </section>
 
-      <div class="about__grid" style="margin-top:1.5rem">
-        {
-          AUTHORS.map((a) => (
-            <div>
-              <div class="author">
-                <div class="author__avatar" aria-hidden="true">
-                  {a.name.slice(0, 1)}
-                </div>
-                <div>
-                  <p class="author__name">{a.name}</p>
-                  <p class="author__role">{a.title}</p>
-                </div>
+        <div class="about__grid">
+          {
+            AUTHORS.map((a) => (
+              <div>
+                <p class="about__name">{a.name}</p>
+                <p class="about__role">{a.title}</p>
+                <p class="about__bio">{a.bio}</p>
               </div>
-              <p class="author__bio">{a.bio}</p>
-              <div class="author__cred">
-                {a.credentials.map((c) => (
-                  <span>{c}</span>
-                ))}
-              </div>
-            </div>
-          ))
-        }
-      </div>
+            ))
+          }
+        </div>
 
-      <section class="prose" style="max-width:none;margin-top:2.5rem">
         <h2>技术说明</h2>
         <p>
           本站为静态站点，页面在服务端完整渲染后交付，不依赖客户端 JavaScript
-          即可显示全部内容，因此搜索引擎与 AI 引擎都能直接抓取到完整正文。
+          即可显示全部内容，便于搜索引擎与各类客户端抓取。
         </p>
         <p>
-          我们提供 <a href="/rss.xml">RSS 订阅</a>、<a href="/sitemap-index.xml"
-            >站点地图</a
-          >、<a href="/llms.txt">llms.txt</a> 与 <a href="/llms-full.txt"
-            >llms-full.txt</a
-          >，方便各类客户端与模型高效索引本站内容。
+          我们提供 <a href="/rss.xml">RSS 订阅</a>与<a href="/sitemap-index.xml"
+            >站点地图</a>，方便订阅与索引。
         </p>
-      </section>
       </div>
     </div>
   </div>

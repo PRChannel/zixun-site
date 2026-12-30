@@ -132,24 +132,19 @@ cover: ""
 coverAlt: ""
 featured: false
 
-# 核心要点：3–6 条，每条是一句完整、自洽的事实陈述，脱离上下文也能读懂。
-# 这一块会被生成式引擎直接摘录引用，是 GEO 优化的关键。
+# 机器摘要要点：3–6 条自洽的事实陈述，仅写入 NewsArticle 的 abstract，
+# 不在页面展示；请填真实内容，勿留空字符串。
 keyPoints:
-  - ""
-  - ""
-  - ""
-
-# 常见问题：2–4 条，渲染为可见 FAQ 并输出 FAQPage 结构化数据
-faq:
-  - q: ""
-    a: ""
+  - "事件主体、时间与核心动作"
+  - "关键数据或合作内容"
+  - "对行业或市场的直接影响"
 
 noindex: false
 ---
 
 ## 第一个小标题
 
-正文从这里开始。小标题建议写成用户会搜的问题形式，一个小标题对应一批长尾查询。
+正文从这里开始。
 
 ## 第二个小标题
 
@@ -163,7 +158,7 @@ writeFileSync(file, content, 'utf8');
 
 console.log(`已创建：${file}`);
 console.log(`\n下一步：`);
-console.log(`  1. 填好 frontmatter 里的 description / keyPoints / faq`);
+console.log(`  1. 填好 frontmatter 里的 description / keyPoints`);
 console.log(`  2. 写正文，npm run dev 预览效果`);
 console.log(`  3. 提交并推送，GitHub Actions 会自动部署`);
 if (!args.slug && makeSlug(args.title) !== slug) {
