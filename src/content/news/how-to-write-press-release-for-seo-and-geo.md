@@ -7,7 +7,7 @@ tags: [新闻稿, 内容营销, 品牌传播, GEO]
 pubDate: 2026-12-28T09:12:00+08:00
 author: editorial
 source: 智讯观察编辑部
-featured: true
+featured: false
 keyPoints:
   - 企业新闻稿的标题应包含企业全称与事件核心动词，控制在 20–32 字，避免使用「赋能」「助力」等无信息量词汇。
   - 搜索引擎通过结构化数据识别文章类型，标注 NewsArticle schema 的稿件在新闻类查询中获得更高权重。
