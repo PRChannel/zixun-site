@@ -48,7 +48,7 @@ export const SITE = {
   },
   /** 联系方式 —— 请替换为真实信息，E-E-A-T 与 AI 引用的可信度依赖它 */
   contact: {
-    email: 'editor@example.com',
+    email: 'anmaowangluo@qq.com',
     /** 投稿/商务合作说明 */
     submission: '稿件投递与商务合作请通过邮件联系，注明「投稿」或「合作」。',
     address: '中国 · 湖北',
