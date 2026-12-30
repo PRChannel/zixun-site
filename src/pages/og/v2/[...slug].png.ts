@@ -16,7 +16,7 @@ const SAFE_W = 600;
 const TEXT_W = SAFE_W - 48;
 
 const FONT_SERIF =
-  "Songti SC, STSong, 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif";
+  "Songti SC, STSong, 'Noto Serif CJK SC', 'Source Han Serif SC', 'Noto Sans CJK SC', SimSun, serif";
 const FONT_SANS =
   "'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif";
 
