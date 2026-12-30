@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
-  <rect x="1.5" y="1.5" width="37" height="37" stroke="#111111" stroke-width="2.6"/>
-  <path d="M10 10V30M16 12H31M16 20H24M16 28H31" stroke="#111111" stroke-width="2.6"/>
-  <rect x="26.5" y="16.75" width="6.5" height="6.5" fill="#bf1428"/>
+  <rect width="40" height="40" fill="#bf1428"/>
+  <rect x="2.5" y="2.5" width="35" height="35" stroke="#ffffff" stroke-width="0.9" opacity="0.75"/>
+  <text x="20" y="29" text-anchor="middle" fill="#ffffff" font-family="Songti SC, STSong, Noto Serif SC, Source Han Serif SC, serif" font-size="24" font-weight="700">观</text>
 </svg>

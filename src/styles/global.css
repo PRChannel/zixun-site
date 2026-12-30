@@ -25,6 +25,8 @@
   --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', 'Segoe UI',
     Roboto, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
+    'SimSun', Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --container: 1240px;
@@ -229,22 +231,22 @@ time {
 }
 
 .brand__mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  color: var(--ink);
 }
 
 .brand__text {
   display: flex;
   align-items: baseline;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .brand__name {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   line-height: 1;
 }
 
@@ -1373,7 +1375,8 @@ time {
   }
 
   .brand__name {
-    font-size: 28px;
+    font-size: 30px;
+    letter-spacing: 0.06em;
   }
 
   .brand {
@@ -1381,8 +1384,8 @@ time {
   }
 
   .brand__mark {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
 
   .brand__text {
