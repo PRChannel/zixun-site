@@ -33,18 +33,19 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/share/fonts
-          key: noto-cjk-${{ runner.os }}-v1
+          key: noto-cjk-${{ runner.os }}-v2
 
       - name: 安装中文字体
         # OG 图片用 sharp 渲染 SVG，缺中文字体会出现方块字。
-        # apt-get 装 fonts-noto-cjk 在 runner 上很慢（实测最慢 12 分钟），
+        # 宋体字标与朱印需要 Noto Serif CJK，正文元信息用 Noto Sans CJK。
+        # apt-get 装字体在 runner 上很慢（实测最慢 12 分钟），
         # 所以装完把字体文件缓存起来，之后每次发稿直接命中缓存。
         if: steps.fonts.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-serif-cjk
           mkdir -p ~/.local/share/fonts
-          cp /usr/share/fonts/opentype/noto/NotoSansCJK-*.ttc ~/.local/share/fonts/
+          cp /usr/share/fonts/opentype/noto/Noto*CJK-*.ttc ~/.local/share/fonts/
 
       - name: 刷新字体缓存
         run: fc-cache -f
