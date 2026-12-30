@@ -168,8 +168,31 @@ const today = formatMasthead(new Date());
 
       <div class="container brandbar">
         <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
-          <span class="brand__name">{SITE.name}</span>
-          <span class="brand__tagline">{SITE.tagline}</span>
+          <svg
+            class="brand__mark"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="37"
+              height="37"
+              stroke="currentColor"
+              stroke-width="2.6"
+            />
+            <path
+              d="M10 10V30M16 12H31M16 20H24M16 28H31"
+              stroke="currentColor"
+              stroke-width="2.6"
+            />
+            <rect x="26.5" y="16.75" width="6.5" height="6.5" fill="var(--accent)" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">{SITE.name}</span>
+            <span class="brand__tagline">{SITE.tagline}</span>
+          </span>
         </a>
 
         <form class="search" action="/search/" method="get" role="search">
