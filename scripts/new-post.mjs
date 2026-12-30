@@ -61,7 +61,6 @@ if (!args.title) {
   --slug     自定义 URL 标识（默认由标题生成）
   --client   涉及的企业主体全称
   --author   作者 id：${Object.keys(AUTHORS).join(' / ')}
-  --source   消息来源
 
 栏目 id：
 ${Object.entries(CATEGORIES)
@@ -111,7 +110,6 @@ if (existsSync(file)) {
 const today = new Date().toISOString().slice(0, 10);
 const escapedTitle = String(args.title).replace(/"/g, '\\"');
 const client = args.client ? String(args.client).replace(/"/g, '\\"') : '';
-const source = args.source ? String(args.source).replace(/"/g, '\\"') : '';
 
 const content = `---
 title: "${escapedTitle}"
@@ -125,9 +123,7 @@ pubDate: ${today}
 # 改稿后务必更新这一项，它是搜索引擎与 AI 的新鲜度信号
 # updatedDate: ${today}
 author: ${author}
-${source ? `source: "${source}"\n` : ''}${
-  args.sourceUrl ? `sourceUrl: "${args.sourceUrl}"\n` : ''
-}${client ? `client: "${client}"\n` : ''}# 封面图：填 public 下的路径，如 /images/xxx.jpg；留空则使用自动生成的版式封面
+${client ? `client: "${client}"\n` : ''}# 封面图：填 public 下的路径，如 /images/xxx.jpg；留空则使用自动生成的版式封面
 cover: ""
 coverAlt: ""
 featured: false

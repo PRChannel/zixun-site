@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "品牌出海", "瑙鲁", "民间友好交流"]
 pubDate: "2026-05-25T10:40:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/NXdjCMqe54.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-nauru-constitution-day-candy.webp"
 coverAlt: "满载阿麦斯糖果的车辆在瑙鲁环机场路巡游派糖"

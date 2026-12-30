@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "国际糖果节", "世界糖果论坛", "双H战略"]
 pubDate: "2026-08-25T09:50:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/0BmYCAdDBz.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-international-candy-festival-2026.webp"
 coverAlt: "2026阿麦斯（深圳）国际糖果嘉年华启动仪式现场"

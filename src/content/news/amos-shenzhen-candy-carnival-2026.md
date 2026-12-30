@@ -6,8 +6,6 @@ category: "culture"
 tags: ["阿麦斯", "文旅商融合", "糖果嘉年华", "深圳"]
 pubDate: "2026-09-02T10:20:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/WBVWCLelXR.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-shenzhen-candy-carnival-2026.webp"
 coverAlt: "2026深圳国际糖果嘉年华启动仪式现场"

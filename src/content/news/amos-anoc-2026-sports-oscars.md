@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "体育营销", "品牌出海", "ANOC"]
 pubDate: "2026-12-10T10:30:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/OXLJCWLM5Z.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-anoc-2026-sports-oscars.webp"
 coverAlt: "阿麦斯食品集团代表在第28届ANOC全体大会品牌展示区前合影"

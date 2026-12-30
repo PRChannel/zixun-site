@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "场景营销", "APEC", "音乐棒棒糖"]
 pubDate: "2026-11-30T09:40:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/zXA7Ce0r5M.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-apec-media-kit-music-lollipop.webp"
 coverAlt: "阿麦斯TastySounds音芙音乐棒棒糖产品矩阵展示"

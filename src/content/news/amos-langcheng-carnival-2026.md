@@ -6,8 +6,6 @@ category: "culture"
 tags: ["阿麦斯", "农文旅融合", "崀橙", "公益"]
 pubDate: "2026-11-23T10:15:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/NXdjCQgO54.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-langcheng-carnival-2026.webp"
 coverAlt: "2026阿麦斯·崀橙嘉年华开幕式现场"

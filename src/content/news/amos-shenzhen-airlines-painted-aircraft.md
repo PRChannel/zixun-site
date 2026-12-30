@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "彩绘飞机", "深圳航空", "APEC"]
 pubDate: "2026-11-16T10:00:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/AkqPC6PzXV.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-shenzhen-airlines-painted-aircraft.webp"
 coverAlt: "阿麦斯×贝欧宝主题彩绘飞机在停机坪上"

@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "APEC", "音乐棒棒糖", "品牌出海"]
 pubDate: "2026-11-18T09:20:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/nX6rCd9rXq.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-apec-music-lollipop-debut.webp"
 coverAlt: "2026年APEC会议周新闻中心里的阿麦斯定制音乐棒棒糖展示"

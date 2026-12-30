@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "行业荣誉", "伍薇佳", "全球化"]
 pubDate: "2026-05-22T09:15:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/b5bPCjrvXY.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-elaine-wu-impact-award-2026.webp"
 coverAlt: "伍薇佳在第80届Kettle Awards颁奖盛典上展示2026 Impact Award奖杯"

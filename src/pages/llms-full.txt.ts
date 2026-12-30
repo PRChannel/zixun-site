@@ -38,7 +38,6 @@ export const GET: APIRoute = async () => {
       out.push(`- 更新：${formatDate(a.data.updatedDate)}`);
     }
     if (a.data.client) out.push(`- 涉及主体：${a.data.client}`);
-    if (a.data.source) out.push(`- 来源：${a.data.source}`);
     if (a.data.tags.length) out.push(`- 标签：${a.data.tags.join('、')}`);
     out.push('');
     out.push('### 核心要点');

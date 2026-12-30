@@ -6,8 +6,6 @@ category: "culture"
 tags: ["阿麦斯", "公益", "心智障碍", "小小星球音乐会"]
 pubDate: "2026-11-09T09:30:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/NXdjCnrb54.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-little-planet-concert-2026.webp"
 coverAlt: "2026小小星球音乐会参演团队与嘉宾大合影"

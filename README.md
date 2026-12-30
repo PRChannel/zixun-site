@@ -31,8 +31,6 @@ npm run new -- --title "某某公司发布新一代产品" --category tech --cli
 | `--slug` | 自定义 URL 标识，标题是纯中文时建议手动指定 |
 | `--client` | 涉及的企业主体全称 |
 | `--author` | 作者 id，默认 `editorial` |
-| `--source` | 消息来源 |
-| `--sourceUrl` | 来源链接 |
 
 ### 方式二：在 GitHub 网页上直接写
 

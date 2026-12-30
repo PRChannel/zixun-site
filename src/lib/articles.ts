@@ -100,6 +100,5 @@ export function describe(article: Article) {
     updatedDate: article.data.updatedDate ?? article.data.pubDate,
     keyPoints: article.data.keyPoints,
     client: article.data.client,
-    source: article.data.source,
   };
 }

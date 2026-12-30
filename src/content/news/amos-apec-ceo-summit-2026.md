@@ -6,8 +6,6 @@ category: "brand"
 tags: ["阿麦斯", "APEC", "工商领导人峰会", "全球供应链"]
 pubDate: "2026-11-19T11:00:00+08:00"
 author: editorial
-source: 阿麦斯食品集团官方供稿
-sourceUrl: "https://www.epr.ink/preview/Z57JCabxkW.html"
 client: 阿麦斯食品集团
 cover: "/images/news/amos-apec-ceo-summit-2026.webp"
 coverAlt: "马恩多与伍薇佳在2026年APEC工商领导人峰会现场合影"

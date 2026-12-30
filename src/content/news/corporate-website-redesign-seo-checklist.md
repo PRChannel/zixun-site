@@ -6,7 +6,6 @@ category: brand
 tags: [企业官网, 网站改版, SEO, 品牌传播]
 pubDate: 2026-12-19T09:55:00+08:00
 author: lin-zhiyuan
-source: 智讯观察编辑部
 keyPoints:
   - 官网改版造成流量下滑的常见原因不是设计变化，而是 URL 结构变更未做重定向。
   - 结构化数据应在改版时一并部署，它决定了搜索引擎与企业实体信息的关联准确度。

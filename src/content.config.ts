@@ -22,10 +22,6 @@ const news = defineCollection({
     updatedDate: z.coerce.date().optional(),
     /** 作者 id，见 site.config.ts 的 AUTHORS */
     author: z.string().default('editorial'),
-    /** 消息来源，如「公司公告」「官方新闻稿」「智讯观察采访」 */
-    source: z.string().optional(),
-    /** 来源链接 */
-    sourceUrl: z.string().url().optional(),
     /** 企业/主体名称，用于实体标注与内链聚合 */
     client: z.string().optional(),
     /** 封面图，填 public 下路径；不填则使用自动生成的版式封面 */

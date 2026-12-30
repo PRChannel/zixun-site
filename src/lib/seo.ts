@@ -96,14 +96,6 @@ export function articleGraph(article: Article) {
           },
         }
       : {}),
-    ...(article.data.source
-      ? {
-          sourceOrganization: { '@type': 'Organization', name: article.data.source },
-        }
-      : {}),
-    ...(article.data.sourceUrl
-      ? { citation: article.data.sourceUrl, isBasedOn: article.data.sourceUrl }
-      : {}),
   };
 
   const breadcrumb = {

@@ -73,7 +73,6 @@ const isUpdated = updated.valueOf() !== data.pubDate.valueOf();
             <p class="article-standfirst">{data.description}</p>
 
             <div class="article-byline">
-              {data.source && <span>{data.source}</span>}
               <time datetime={isoDateTime(data.pubDate)}>
                 {formatDate(data.pubDate)}
               </time>
@@ -109,16 +108,6 @@ const isUpdated = updated.valueOf() !== data.pubDate.valueOf();
           </div>
 
           <div class="article-tail">
-            {
-              data.sourceUrl && (
-                <p>
-                  原文来源：
-                  <a href={data.sourceUrl} rel="noopener nofollow" target="_blank">
-                    {data.source ?? data.sourceUrl}
-                  </a>
-                </p>
-              )
-            }
             <p>{SITE.reprint}</p>
           </div>
         </article>
