@@ -1,0 +1,439 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site.config';
+import { CHECK_GROUPS, CHECK_TOTAL } from '../../data/checklist';
+import { siteGraph } from '../../lib/seo';
+
+const title = '企业内容收录诊断清单';
+const description = `一份可自查的 ${CHECK_TOTAL} 项检查表，覆盖抓取与索引、页面信号、实体一致性、生成式引擎引用能力四层。逐项判定后自动计分并生成诊断结论，帮助判断企业官网内容是否具备被搜索引擎与生成式引擎发现、理解与引用的条件。`;
+const path = '/tools/indexing-checklist/';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE.url}${path}#webpage`,
+      url: `${SITE.url}${path}`,
+      name: title,
+      description,
+      inLanguage: SITE.locale,
+      isAccessibleForFree: true,
+      publisher: { '@id': `${SITE.url}/#organization` },
+      breadcrumb: { '@id': `${SITE.url}${path}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE.url}${path}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: title, item: `${SITE.url}${path}` },
+      ],
+    },
+  ],
+};
+
+let running = 0;
+
+/** 客户端计分用的数据负载，key 与 no 必须和下方模板的渲染顺序一致 */
+let serial = 0;
+const payload = CHECK_GROUPS.map((g, gi) => ({
+  name: g.name,
+  weight: g.weight,
+  items: g.items.map((item, ii) => ({
+    key: `${gi}-${ii}`,
+    no: ++serial,
+    t: item.t,
+    blocker: !!item.blocker,
+  })),
+}));
+---
+
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <div class="page-head">
+    <div class="container">
+      <nav aria-label="面包屑">
+        <ol class="breadcrumbs">
+          <li><a href="/">首页</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1 class="page-head__title">{title}</h1>
+      <p class="page-head__desc">
+        {CHECK_TOTAL} 项检查，覆盖抓取与索引、页面信号、实体一致性、生成式引擎引用能力四层。逐项判定后自动计分，并生成一段可直接留存的诊断结论。标注「阻断」的两项任一不通过，整体分数不再有意义。
+      </p>
+      <p class="page-head__count">
+        判定状态保存在你的浏览器本地，不会上传。换设备或清除浏览数据后会重置。
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cl">
+      <div class="cl__meta">
+        <label class="cl__field">
+          <span>企业名称</span>
+          <input id="cl-company" type="text" placeholder="工商登记全称" autocomplete="off" />
+        </label>
+        <label class="cl__field">
+          <span>官网地址</span>
+          <input id="cl-site" type="text" placeholder="https://example.com" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="cl__score">
+        <div class="cl__num"><span id="cl-score">0</span><small> / 100</small></div>
+        <div class="cl__label" id="cl-label">尚未判定</div>
+        <div class="cl__block" id="cl-block" hidden></div>
+        <div class="cl__spacer"></div>
+        <button class="cl__btn" id="cl-btn-report" type="button">生成诊断结论</button>
+        <button class="cl__btn" id="cl-btn-print" type="button">打印 / 存 PDF</button>
+        <button class="cl__btn" id="cl-btn-reset" type="button">清空</button>
+      </div>
+
+      {
+        CHECK_GROUPS.map((group, gi) => (
+          <section class="cl-group">
+            <div class="cl-group__head">
+              <h2>{group.name}</h2>
+              <span class="cl-group__weight">权重 {group.weight}</span>
+            </div>
+            <p class="cl-group__desc">{group.desc}</p>
+            {group.items.map((item, ii) => {
+              const key = `${gi}-${ii}`;
+              const no = String(++running).padStart(2, '0');
+              return (
+                <div class="cl-item" data-key={key}>
+                  <div class="cl-item__no">{no}</div>
+                  <div class="cl-item__body">
+                    <p class="cl-item__title">
+                      {item.t}
+                      {item.blocker && <span class="cl-item__blocker">阻断</span>}
+                    </p>
+                    <p class="cl-item__how" set:html={item.h} />
+                    <div class="cl-opts">
+                      <label>
+                        <input type="radio" name={`q${key}`} value="pass" /> 通过
+                      </label>
+                      <label>
+                        <input type="radio" name={`q${key}`} value="fail" /> 不通过
+                      </label>
+                      <label>
+                        <input type="radio" name={`q${key}`} value="na" /> 不适用
+                      </label>
+                    </div>
+                    <div class="cl-note">
+                      <input
+                        type="text"
+                        placeholder="补充说明（可选），如「新闻栏未做站点地图」"
+                        aria-label={`${item.t} 的补充说明`}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </section>
+        ))
+      }
+
+      <section class="cl-report">
+        <h2>诊断结论</h2>
+        <p>
+          生成后可复制留存，或粘贴进邮件与聊天工具。措辞只描述问题与影响，不对收录结果作承诺——搜索引擎的抓取与索引由各平台自行决定，任何机构都无法保证收录结果。
+        </p>
+        <textarea id="cl-report" readonly placeholder="点击上方「生成诊断结论」"></textarea>
+        <pre class="cl-report__print" id="cl-report-print"></pre>
+        <div class="cl-report__actions">
+          <button class="cl__btn cl__btn--ink" id="cl-btn-copy" type="button">复制结论</button>
+        </div>
+      </section>
+
+      <section class="cl-faq">
+        <h2>常见问题</h2>
+        <h3>这份清单能保证我的网站被收录吗？</h3>
+        <p>
+          不能。它评估的是内容在技术层面是否具备被发现的<a href="/news/press-release-not-indexed-troubleshooting/">条件</a>，找出的是「搜索引擎拿不到」或「拿到了读不懂」这类问题。收录与排名由各平台自行决定，任何机构都无法保证结果。
+        </p>
+        <h3>阻断项是什么意思？</h3>
+        <p>
+          指两项会让爬虫完全拿不到页面的问题：robots.txt 屏蔽了新闻目录、页面需要登录或有地区限制。这两项任一不通过时，其余二十二项做得再好也不产生效果，所以此时不再给出总分判断。页面依赖前端渲染同样会拖慢收录，但主流搜索引擎仍会尝试渲染，因此归入普通检查项而非阻断项。
+        </p>
+        <h3>为什么生成式引擎单独算一层？</h3>
+        <p>
+          搜索引擎给页面排序，生成式引擎是从检索到的内容里挑选可以直接摘录的句子。两者偏好的内容结构不同，详见<a href="/news/how-enterprises-get-cited-by-ai-assistants/">《企业怎么让 AI 助手在回答用户问题时引用自己的内容》</a>。
+        </p>
+        <h3>判定「不适用」会怎么计分？</h3>
+        <p>
+          该项从分母中剔除，不影响得分。例如站点没有公众号同步需求时，相关检查可判不适用。
+        </p>
+        <h3>我的品牌词搜不到官网，也在这份清单范围内吗？</h3>
+        <p>
+          在「实体一致性」一组。这类问题通常不是官网被惩罚，而是企业身份信号不完整，详见<a href="/news/brand-keyword-search-results-third-party-pages/">《搜公司名出来的不是官网》</a>。
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="container">
+      <p class="cl__noscript">
+        计分与结论生成需要启用 JavaScript。24 项检查内容与判定方法在上方完整列出，可直接逐项对照自查。
+      </p>
+    </div>
+  </noscript>
+
+  <script
+    type="application/json"
+    id="cl-data"
+    is:inline
+    set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}
+  />
+
+  <script is:inline>
+    (function () {
+      var GROUPS = JSON.parse(document.getElementById('cl-data').textContent);
+      var STORE = 'net487-indexing-checklist-v1';
+      var state = { company: '', site: '', answers: {}, notes: {} };
+      var $ = function (id) { return document.getElementById(id); };
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORE);
+          if (raw) {
+            var o = JSON.parse(raw);
+            state.company = o.company || '';
+            state.site = o.site || '';
+            state.answers = o.answers || {};
+            state.notes = o.notes || {};
+          }
+        } catch (e) {}
+      }
+
+      function save() {
+        try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function restore() {
+        var items = document.querySelectorAll('.cl-item');
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var key = item.getAttribute('data-key');
+          var a = state.answers[key];
+          if (a) {
+            var r = item.querySelector('input[value="' + a + '"]');
+            if (r) r.checked = true;
+          }
+          var n = state.notes[key];
+          if (n) {
+            var input = item.querySelector('.cl-note input');
+            if (input) input.value = n;
+          }
+          item.classList.toggle('is-fail', a === 'fail');
+          item.classList.toggle('has-note', !!n || a === 'fail');
+        }
+        $('cl-company').value = state.company;
+        $('cl-site').value = state.site;
+      }
+
+      function calc() {
+        var earned = 0, total = 0, done = 0, count = 0;
+        var fails = [], blockers = [], pending = [];
+        GROUPS.forEach(function (g) {
+          var per = g.weight / g.items.length;
+          g.items.forEach(function (it) {
+            count++;
+            var a = state.answers[it.key];
+            if (!a) { pending.push(it); return; }
+            done++;
+            if (a === 'na') return;
+            total += per;
+            if (a === 'pass') { earned += per; return; }
+            var rec = {
+              no: it.no, t: it.t, g: g.name,
+              note: state.notes[it.key] || '', blocker: !!it.blocker,
+            };
+            fails.push(rec);
+            if (it.blocker) blockers.push(rec);
+          });
+        });
+        return {
+          score: total > 0 ? Math.round((earned / total) * 100) : 0,
+          done: done, total: count,
+          fails: fails, blockers: blockers, pending: pending,
+        };
+      }
+
+      function label(r) {
+        if (r.done === 0) return '尚未判定';
+        if (r.blockers.length) {
+          return '存在 ' + r.blockers.length + ' 项阻断问题，其余检查暂不构成参考';
+        }
+        if (r.score >= 90) return '基础完整，具备被稳定发现与引用的条件';
+        if (r.score >= 75) return '整体可用，存在明确的补齐空间';
+        if (r.score >= 60) return '及格线附近，主要缺口集中在某一层';
+        return '问题较多，建议按阻断项与抓取层优先处理';
+      }
+
+      function paint() {
+        var r = calc();
+        var blocked = r.blockers.length > 0;
+        $('cl-score').textContent = blocked ? '—' : r.score;
+        $('cl-score').parentNode.classList.toggle('is-blocked', blocked);
+        $('cl-label').textContent = blocked || r.done === 0
+          ? '已判定 ' + r.done + ' / ' + r.total + ' 项 · ' + label(r)
+          : '已判定 ' + r.done + ' / ' + r.total + ' 项 · ' + label(r) + ' · ' + r.score + ' 分';
+        var b = $('cl-block');
+        if (blocked) {
+          b.hidden = false;
+          b.textContent = '阻断项未通过：' + r.blockers.map(function (x) { return x.t; }).join('；');
+        } else {
+          b.hidden = true;
+        }
+      }
+
+      function build() {
+        var r = calc();
+        var name = state.company.trim() || '贵司';
+        var site = state.site.trim();
+        var L = [];
+        L.push(name + '官网内容收录诊断');
+        if (site) L.push('诊断对象：' + site);
+        L.push('诊断日期：' + new Date().toISOString().slice(0, 10));
+        L.push('');
+        if (r.blockers.length) {
+          L.push('综合评分：不适用（存在阻断性问题，已判定 ' + r.done + ' / ' + r.total + ' 项）');
+        } else {
+          L.push('综合评分：' + r.score + ' / 100（已判定 ' + r.done + ' / ' + r.total + ' 项）');
+        }
+        L.push('结论：' + label(r));
+        L.push('');
+
+        var rest = r.fails.filter(function (x) { return !x.blocker; });
+
+        if (r.blockers.length) {
+          L.push('一、阻断性问题（须优先处理）');
+          L.push('以下问题会导致搜索引擎无法正常获取页面内容。在解决之前，其他层面的优化基本不产生效果。');
+          L.push('');
+          r.blockers.forEach(function (x, i) {
+            L.push(i + 1 + '. ' + x.t);
+            if (x.note) L.push('   具体情况：' + x.note);
+          });
+          L.push('');
+        }
+
+        if (rest.length) {
+          L.push(r.blockers.length ? '二、其他未通过项' : '一、未通过项');
+          var byGroup = {};
+          rest.forEach(function (x) { (byGroup[x.g] = byGroup[x.g] || []).push(x); });
+          Object.keys(byGroup).forEach(function (g) {
+            L.push('');
+            L.push('【' + g + '】');
+            byGroup[g].forEach(function (x) {
+              L.push('· ' + x.t);
+              if (x.note) L.push('  具体情况：' + x.note);
+            });
+          });
+          L.push('');
+        }
+
+        if (r.pending.length) {
+          L.push(r.fails.length ? '附：本次未判定项' : '未判定项');
+          r.pending.forEach(function (x) { L.push('· ' + x.t); });
+          L.push('');
+        }
+
+        L.push('说明');
+        L.push('本诊断评估的是网站内容在技术层面是否具备被搜索引擎与生成式引擎发现、理解与引用的条件，不构成对收录结果或搜索排名的承诺。搜索引擎的抓取与索引由各平台自行决定，任何机构都无法保证收录结果。');
+        L.push('');
+        L.push('诊断清单来源：' + location.origin + '/tools/indexing-checklist/');
+        return L.join('\n');
+      }
+
+      function writeReport() {
+        var text = build();
+        $('cl-report').value = text;
+        $('cl-report-print').textContent = text;
+      }
+
+      function toast(msg) {
+        var t = $('cl-toast');
+        t.textContent = msg;
+        t.classList.add('is-on');
+        setTimeout(function () { t.classList.remove('is-on'); }, 1600);
+      }
+
+      document.addEventListener('change', function (e) {
+        var item = e.target.closest ? e.target.closest('.cl-item') : null;
+        if (!item) return;
+        var key = item.getAttribute('data-key');
+        if (e.target.type === 'radio') {
+          state.answers[key] = e.target.value;
+          item.classList.toggle('is-fail', e.target.value === 'fail');
+          item.classList.toggle('has-note', e.target.value === 'fail' || !!state.notes[key]);
+        } else {
+          state.notes[key] = e.target.value;
+          item.classList.toggle('has-note', !!e.target.value || state.answers[key] === 'fail');
+        }
+        save();
+        paint();
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'cl-company') { state.company = e.target.value; save(); }
+        if (e.target.id === 'cl-site') { state.site = e.target.value; save(); }
+      });
+
+      $('cl-btn-report').addEventListener('click', function () {
+        writeReport();
+        $('cl-report').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      $('cl-btn-copy').addEventListener('click', function () {
+        if (!$('cl-report').value) writeReport();
+        var el = $('cl-report');
+        var done = function () { toast('已复制到剪贴板'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(el.value).then(done, function () {
+            el.select();
+            document.execCommand('copy');
+            done();
+          });
+        } else {
+          el.select();
+          document.execCommand('copy');
+          done();
+        }
+      });
+
+      $('cl-btn-print').addEventListener('click', function () {
+        writeReport();
+        window.print();
+      });
+
+      $('cl-btn-reset').addEventListener('click', function () {
+        if (!confirm('清空全部判定与企业信息？')) return;
+        state.answers = {};
+        state.notes = {};
+        state.company = '';
+        state.site = '';
+        save();
+        $('cl-report').value = '';
+        $('cl-report-print').textContent = '';
+        document.querySelectorAll('.cl-item input[type="radio"]').forEach(function (r) { r.checked = false; });
+        document.querySelectorAll('.cl-note input').forEach(function (i) { i.value = ''; });
+        document.querySelectorAll('.cl-item').forEach(function (el) {
+          el.classList.remove('is-fail', 'has-note');
+        });
+        restore();
+        paint();
+      });
+
+      load();
+      restore();
+      paint();
+    })();
+  </script>
+
+  <div class="cl-toast" id="cl-toast" role="status" aria-live="polite"></div>
+</BaseLayout>

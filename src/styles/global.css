@@ -1464,3 +1464,404 @@ time {
     gap: 24px;
   }
 }
+
+/* ------------------------------------------------------------
+   收录诊断清单 /tools/indexing-checklist/
+   沿用全站取向：白底、细线、单一朱红强调色，无圆角与阴影。
+   ------------------------------------------------------------ */
+.cl {
+  padding-block: 30px 72px;
+  max-width: 880px;
+}
+
+.cl__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cl__field span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+.cl__field input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule-2);
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+.cl__field input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.cl__score {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  padding-block: 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.cl__num {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl__num small {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.cl__num.is-blocked {
+  color: var(--ink-4);
+}
+
+.cl__label {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.cl__block {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--accent);
+  border-top: 1px solid var(--accent);
+  padding-top: 5px;
+}
+
+.cl__spacer {
+  flex: 1;
+}
+
+.cl__btn {
+  border: 1px solid var(--rule-2);
+  background: var(--paper);
+  padding: 6px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.cl__btn:hover {
+  border-color: var(--ink);
+}
+
+.cl__btn--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.cl__btn--ink:hover {
+  background: var(--ink-2);
+}
+
+.cl-group {
+  padding-block: 34px 6px;
+  border-bottom: 1px solid var(--rule);
+  /* 吸顶计分栏会遮住锚点跳转的目标顶部 */
+  scroll-margin-top: 120px;
+}
+
+.cl-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cl-group__head h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cl-group__weight {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-group__desc {
+  margin-top: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  max-width: 62ch;
+}
+
+.cl-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.cl-item__no {
+  font-size: 12px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+}
+
+.cl-item__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.cl-item.is-fail .cl-item__title {
+  color: var(--accent);
+}
+
+.cl-item__blocker {
+  display: inline-block;
+  margin-left: 9px;
+  padding: 0 5px;
+  border: 1px solid var(--accent);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--accent);
+  vertical-align: 2px;
+}
+
+.cl-item__how {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.cl-item__how code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--paper-2);
+  padding: 1px 4px;
+}
+
+.cl-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 11px;
+  font-size: 13px;
+}
+
+.cl-opts label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.cl-opts input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.cl-note {
+  display: none;
+  margin-top: 10px;
+}
+
+.cl-item.has-note .cl-note {
+  display: block;
+}
+
+.cl-note input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  padding: 5px 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  outline: none;
+}
+
+.cl-note input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.cl-report,
+.cl-faq {
+  padding-block: 40px 0;
+  scroll-margin-top: 120px;
+}
+
+.cl-report h2,
+.cl-faq h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cl-report p {
+  margin-top: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  max-width: 62ch;
+}
+
+.cl-report textarea {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  border: 1px solid var(--rule-2);
+  background: var(--paper-2);
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  resize: vertical;
+}
+
+.cl-report__print {
+  display: none;
+}
+
+.cl-report__actions {
+  margin-top: 14px;
+}
+
+.cl-faq h3 {
+  margin-top: 22px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.cl-faq p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  max-width: 66ch;
+}
+
+.cl-faq a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-2);
+}
+
+.cl-faq a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.cl__noscript {
+  padding-block: 20px 60px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.cl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translate(-50%, 16px);
+  padding: 9px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.cl-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 640px) {
+  .cl__meta {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* 移动端吸顶栏会挡住近三分之一屏幕，改为随页面滚动 */
+  .cl__score {
+    position: static;
+  }
+
+  .cl__spacer {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .cl__num {
+    font-size: 30px;
+  }
+}
+
+@media print {
+  .cl__score,
+  .cl__btn,
+  .cl-toast,
+  .cl-report textarea,
+  .cl-report__actions,
+  .topbar,
+  .brandbar,
+  .footer {
+    display: none !important;
+  }
+
+  .cl {
+    max-width: none;
+    padding-block: 0;
+  }
+
+  .cl-item,
+  .cl-group {
+    page-break-inside: avoid;
+  }
+
+  .cl-item {
+    padding-block: 10px;
+  }
+
+  .cl-report__print {
+    display: block;
+    white-space: pre-wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+}

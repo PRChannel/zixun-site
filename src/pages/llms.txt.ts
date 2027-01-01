@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
     '',
     `- [首页](${base}/)：最新资讯与头条`,
     `- [关于我们](${base}/about/)：站点定位、编辑规范、联系方式`,
+    `- [企业内容收录诊断清单](${base}/tools/indexing-checklist/)：24 项可自查的收录检查表，覆盖抓取与索引、页面信号、实体一致性、生成式引擎引用能力四层`,
     `- [文章归档](${base}/archive/)：全部文章按年份索引`,
     `- [RSS 订阅](${base}/rss.xml)：结构化更新订阅源`,
     '',

@@ -175,6 +175,7 @@ export function getAuthor(id: string): Author {
 
 /** 顶部导航（栏目自动生成，这里放固定页面） */
 export const NAV_EXTRA = [
+  { href: '/tools/indexing-checklist/', label: '收录诊断' },
   { href: '/about/', label: '关于我们' },
 ] as const;
 
