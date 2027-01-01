@@ -33,7 +33,7 @@ export const SITE = {
   description:
     '智讯观察是一个面向企业与投资人的第三方资讯媒体，覆盖企业品牌动态、科技 AI、消费零售、医疗健康、财经金融、教育培训、文旅生活与能源制造等领域，提供企业新闻稿发布、行业观察与深度解读。',
   /** 站点 URL，必须与实际域名一致，结尾不要带斜杠 */
-  url: 'https://zixun.net487.com',
+  url: 'https://www.net487.com',
   /** 界面语言 */
   locale: 'zh-CN',
   /** 面向的地域，用于 schema 与 hreflang */

@@ -1,7 +1,7 @@
 # 智讯观察 · 资讯站
 
 面向企业与投资人的第三方资讯媒体站点。基于 Astro 构建，输出纯静态 HTML，
-部署在 GitHub Pages，使用自定义域名 `zixun.net487.com`。
+部署在 GitHub Pages，使用自定义域名 `www.net487.com`。
 
 ## 快速开始
 
@@ -71,9 +71,9 @@ npm run new -- --title "某某公司发布新一代产品" --category tech --cli
 
 1. 在 GitHub 创建仓库（公开或私有均可）
 2. 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**
-3. Settings → Pages → Custom domain 填 `zixun.net487.com`，勾选 Enforce HTTPS
+3. Settings → Pages → Custom domain 填 `www.net487.com`，勾选 Enforce HTTPS
 4. 在域名服务商处添加 DNS 记录：
-   - `zixun` 子域 → CNAME 指向 `你的GitHub用户名.github.io`
+   - `www` 子域 → CNAME 指向 `你的GitHub用户名.github.io`
 
 DNS 生效后 GitHub 会自动签发 HTTPS 证书。
 
