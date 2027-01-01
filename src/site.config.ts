@@ -177,3 +177,8 @@ export function getAuthor(id: string): Author {
 export const NAV_EXTRA = [
   { href: '/about/', label: '关于我们' },
 ] as const;
+
+/** 页脚友情链接 */
+export const FRIEND_LINKS = [
+  { name: '新闻稿发布', href: 'https://www.epr.ink/?=net487' },
+] as const;

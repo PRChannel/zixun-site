@@ -1231,6 +1231,40 @@ time {
   color: var(--ink);
 }
 
+.footer__links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+}
+
+.footer__links-label {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.footer__links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+}
+
+.footer__links-list li + li::before {
+  content: '·';
+  margin-inline: 10px;
+  color: var(--ink-4);
+}
+
+.footer__links-list a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer__bottom {
   margin-top: 20px;
   display: flex;

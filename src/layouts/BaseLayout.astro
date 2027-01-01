@@ -3,7 +3,7 @@
  * 全站基础布局。
  * 所有页面共用同一套 head 逻辑，保证 SEO 信号一致。
  */
-import { SITE, CATEGORIES, NAV_EXTRA } from '../site.config';
+import { SITE, CATEGORIES, NAV_EXTRA, FRIEND_LINKS } from '../site.config';
 import { formatMasthead } from '../lib/format';
 import '../styles/global.css';
 
@@ -308,13 +308,31 @@ const today = formatMasthead(new Date());
           </div>
         </div>
 
+        {
+          FRIEND_LINKS.length > 0 && (
+            <div class="footer__links">
+              <span class="footer__links-label">友情链接</span>
+              <ul class="footer__links-list">
+                {FRIEND_LINKS.map((link) => (
+                  <li>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
         <div class="footer__bottom">
           <p>
             © {SITE.since}–{new Date().getFullYear()} {SITE.publisher.legalName} · 保留所有权利
           </p>
           <p>{SITE.contact.address}</p>
         </div>
-        <p class="footer__reprint">{SITE.reprint}</p>      </div>
+        <p class="footer__reprint">{SITE.reprint}</p>
+      </div>
     </footer>
 
     <!-- 主题切换：唯一的运行时脚本，约 400 字节 -->
