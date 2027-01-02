@@ -54,7 +54,7 @@ export function siteGraph() {
   return { '@context': 'https://schema.org', '@graph': [org, website] };
 }
 
-/** 文章页：NewsArticle + BreadcrumbList。页面不展示问答区块，因此不输出 FAQPage。 */
+/** 文章页：NewsArticle + BreadcrumbList，frontmatter 写了 faq 时追加 FAQPage。 */
 export function articleGraph(article: Article) {
   const d = describe(article);
   const url = abs(d.url);
@@ -115,7 +115,24 @@ export function articleGraph(article: Article) {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [newsArticle, breadcrumb],
+    '@graph': [
+      newsArticle,
+      breadcrumb,
+      // FAQPage 只在页面确实展示了问答区块时输出，二者必须一致
+      ...(article.data.faq.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': url + '#faq',
+              mainEntity: article.data.faq.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 }
 

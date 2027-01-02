@@ -90,6 +90,24 @@ const isUpdated = updated.valueOf() !== data.pubDate.valueOf();
             <Content />
           </div>
 
+          {
+            data.faq.length > 0 && (
+              <section class="article-faq" aria-labelledby="article-faq-title">
+                <h2 class="article-faq__title" id="article-faq-title">
+                  常见问题
+                </h2>
+                <dl class="article-faq__list">
+                  {data.faq.map((item) => (
+                    <div class="article-faq__item">
+                      <dt>{item.q}</dt>
+                      <dd>{item.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )
+          }
+
           <div class="article-tail">
             <p>{SITE.reprint}</p>
           </div>

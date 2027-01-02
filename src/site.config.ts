@@ -58,6 +58,31 @@ export const SITE = {
     '本站内容版权归智讯观察及相关权利方所有，转载须注明出处并保留原文链接。',
 } as const;
 
+/**
+ * 访问统计。默认全部留空 —— 未填写时页面不输出任何统计脚本，线上行为与现在完全一致。
+ *
+ * 站点是 GitHub Pages 纯静态部署，拿不到访问日志，统计只能靠第三方。
+ * 账号需要自行注册，拿到 ID 后填在这里再推送即可生效。
+ *
+ * 为什么不默认用 Google Analytics：googletagmanager.com 在国内不可达，
+ * 脚本加载失败会拖慢首屏，对一个靠搜索引擎吃饭的站点是净损失。
+ */
+export const ANALYTICS = {
+  /**
+   * 百度统计。注册 https://tongji.baidu.com 后在「管理 → 代码获取」里
+   * 拿到 hm.js? 后面那串 32 位十六进制，填这里。
+   * 国内访问稳定，且能看到搜索词来源，适合本站。
+   */
+  baidu: '',
+  /**
+   * Umami。填 websiteId（UUID）。需自建或用 Umami Cloud，
+   * 脚本地址用 umamiSrc 指定。留空则不加载。
+   */
+  umami: '',
+  /** Umami 脚本地址，自建时填自己的域名，如 https://umami.example.com/script.js */
+  umamiSrc: 'https://cloud.umami.is/script.js',
+} as const;
+
 /** 栏目定义。顺序即导航顺序。 */
 export const CATEGORIES: Category[] = [
   {

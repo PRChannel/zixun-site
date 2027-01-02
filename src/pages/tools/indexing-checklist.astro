@@ -45,6 +45,7 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
     no: ++serial,
     t: item.t,
     blocker: !!item.blocker,
+    unscored: !!item.unscored,
   })),
 }));
 ---
@@ -60,7 +61,7 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
       </nav>
       <h1 class="page-head__title">{title}</h1>
       <p class="page-head__desc">
-        {CHECK_TOTAL} 项检查，覆盖抓取与索引、页面信号、实体一致性、生成式引擎引用能力四层。逐项判定后自动计分，并生成一段可直接留存的诊断结论。标注「阻断」的两项任一不通过，整体分数不再有意义。
+        {CHECK_TOTAL} 项检查，覆盖抓取与索引、页面信号、实体一致性、生成式引擎引用能力四层。逐项判定后自动计分，并生成一段可直接留存的诊断结论。标注「阻断」的两项任一不通过，整体分数不再有意义；标注「不计分」的一项仍可判定，但不计入总分。
       </p>
       <p class="page-head__count">
         判定状态保存在你的浏览器本地，不会上传。换设备或清除浏览数据后会重置。
@@ -109,6 +110,7 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
                     <p class="cl-item__title">
                       {item.t}
                       {item.blocker && <span class="cl-item__blocker">阻断</span>}
+                      {item.unscored && <span class="cl-item__unscored">不计分</span>}
                     </p>
                     <p class="cl-item__how" set:html={item.h} />
                     <div class="cl-opts">
@@ -162,6 +164,10 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
         <h3>为什么生成式引擎单独算一层？</h3>
         <p>
           搜索引擎给页面排序，生成式引擎是从检索到的内容里挑选可以直接摘录的句子。两者偏好的内容结构不同，详见<a href="/news/how-enterprises-get-cited-by-ai-assistants/">《企业怎么让 AI 助手在回答用户问题时引用自己的内容》</a>。
+        </p>
+        <h3>为什么 llms.txt 那一项不计分？</h3>
+        <p>
+          因为目前没有证据表明它有效。Google 搜索已公开说明不使用该文件，部署它既不提升也不降低搜索可见度；针对约 30 万个域名的公开研究也未发现部署它与 AI 引用频次之间存在关联。它成本极低、做了无害，所以仍然列出来供自查，但不该被当成评分依据——把未经证实的做法算进分数，会让这份诊断看起来比它实际更权威。详见<a href="/news/llms-txt-what-it-is-and-whether-you-need-it/">《llms.txt 是什么，中小企业需要吗》</a>。
         </p>
         <h3>判定「不适用」会怎么计分？</h3>
         <p>
@@ -240,13 +246,15 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
         var earned = 0, total = 0, done = 0, count = 0;
         var fails = [], blockers = [], pending = [];
         GROUPS.forEach(function (g) {
-          var per = g.weight / g.items.length;
+          // 不计分项不参与该组权重的分摊，否则会稀释真正有效的检查项
+          var scored = g.items.filter(function (it) { return !it.unscored; });
+          var per = g.weight / scored.length;
           g.items.forEach(function (it) {
             count++;
             var a = state.answers[it.key];
-            if (!a) { pending.push(it); return; }
+            if (!a) { if (!it.unscored) pending.push(it); return; }
             done++;
-            if (a === 'na') return;
+            if (a === 'na' || it.unscored) return;
             total += per;
             if (a === 'pass') { earned += per; return; }
             var rec = {
@@ -363,6 +371,17 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
         setTimeout(function () { t.classList.remove('is-on'); }, 1600);
       }
 
+      /**
+       * 上报自定义事件。未接入统计时两个全局对象都不存在，静默跳过。
+       * 只报行为与计数，不报企业名称、网址与备注——诊断内容不该离开用户浏览器。
+       */
+      function track(name, data) {
+        try {
+          if (window._hmt) window._hmt.push(['_trackEvent', '收录诊断', name, data || '']);
+          if (window.umami) window.umami.track(name, data ? { detail: data } : undefined);
+        } catch (e) {}
+      }
+
       document.addEventListener('change', function (e) {
         var item = e.target.closest ? e.target.closest('.cl-item') : null;
         if (!item) return;
@@ -386,13 +405,15 @@ const payload = CHECK_GROUPS.map((g, gi) => ({
 
       $('cl-btn-report').addEventListener('click', function () {
         writeReport();
+        var r = calc();
+        track('生成诊断结论', r.blockers.length ? '含阻断项' : r.score + '分');
         $('cl-report').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
       $('cl-btn-copy').addEventListener('click', function () {
         if (!$('cl-report').value) writeReport();
         var el = $('cl-report');
-        var done = function () { toast('已复制到剪贴板'); };
+        var done = function () { toast('已复制到剪贴板'); track('复制诊断结论'); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(el.value).then(done, function () {
             el.select();

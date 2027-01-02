@@ -10,6 +10,12 @@ export interface CheckItem {
   h: string;
   /** 阻断项：任一不通过时整体分数不再有意义 */
   blocker?: boolean;
+  /**
+   * 不计分项：仍然列出并可判定，但不计入总分。
+   * 用于「做了无害、但缺乏证据表明有效」的检查项，避免把未经证实的做法
+   * 包装成评分依据。
+   */
+  unscored?: boolean;
 }
 
 export interface CheckGroup {
@@ -131,7 +137,8 @@ export const CHECK_GROUPS: CheckGroup[] = [
       },
       {
         t: '有 llms.txt 或等价的机器可读站点说明',
-        h: '访问 <code>域名/llms.txt</code>，应说明站点是什么、有哪些栏目、关键页面在哪里。',
+        h: '访问 <code>域名/llms.txt</code>，应说明站点是什么、有哪些栏目、关键页面在哪里。<strong>本项不计分</strong>：Google 搜索已明确不使用该文件，公开研究也未发现部署它与 AI 引用频次存在关联。它成本极低、做了无害，但不该被当成评分依据。',
+        unscored: true,
       },
       {
         t: '关键事实是文字，不是图片里的文字或扫描件',

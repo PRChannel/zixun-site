@@ -3,7 +3,7 @@
  * 全站基础布局。
  * 所有页面共用同一套 head 逻辑，保证 SEO 信号一致。
  */
-import { SITE, CATEGORIES, NAV_EXTRA, FRIEND_LINKS } from '../site.config';
+import { SITE, CATEGORIES, NAV_EXTRA, FRIEND_LINKS, ANALYTICS } from '../site.config';
 import { formatMasthead } from '../lib/format';
 import '../styles/global.css';
 
@@ -145,6 +145,37 @@ const today = formatMasthead(new Date());
         } catch (e) {}
       })();
     </script>
+
+    {
+      /*
+       * 访问统计。未在 site.config.ts 的 ANALYTICS 里填 ID 时，
+       * 下面两段都不输出，页面保持零第三方脚本。
+       */
+    }
+    {
+      ANALYTICS.baidu && (
+        <script is:inline set:html={`
+          var _hmt = _hmt || [];
+          (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?${ANALYTICS.baidu}";
+            hm.async = true;
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+          })();
+        `} />
+      )
+    }
+    {
+      ANALYTICS.umami && (
+        <script
+          is:inline
+          defer
+          src={ANALYTICS.umamiSrc}
+          data-website-id={ANALYTICS.umami}
+        />
+      )
+    }
   </head>
 
   <body class={bodyClass}>

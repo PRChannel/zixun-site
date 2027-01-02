@@ -839,6 +839,42 @@ time {
 }
 
 /* 文末信息 */
+/* 文章末尾的常见问题区块。与正文同宽，沿用白底细线体系。 */
+.article-faq {
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.article-faq__title {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+}
+
+.article-faq__list {
+  margin-top: 0.4rem;
+}
+
+.article-faq__item {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.article-faq__item dt {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.article-faq__item dd {
+  margin-top: 0.45rem;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
 .article-tail {
   margin-top: 2.5rem;
   padding-top: 1.2rem;
@@ -1646,6 +1682,18 @@ time {
   font-weight: 400;
   line-height: 1.6;
   color: var(--accent);
+  vertical-align: 2px;
+}
+
+.cl-item__unscored {
+  display: inline-block;
+  margin-left: 9px;
+  padding: 0 5px;
+  border: 1px solid var(--rule-2);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-3);
   vertical-align: 2px;
 }
 
